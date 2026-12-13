@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-server/
+data/config.json
+data/snapshots/
+*.log
+.DS_Store
