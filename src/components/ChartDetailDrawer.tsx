@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ExternalLink, Plus, Sliders, Tag, X } from 'lucide-react';
 import { calculateSingleRating, getRankFromScore } from '@shared/rating';
 import type { BestsBreakdown, EnrichedChart, PlayerScore } from '@shared/types';
+import { DiffBadge } from './DiffBadge';
 import { JacketThumb } from './JacketThumb';
 
 interface ChartDetailDrawerProps {
@@ -15,8 +16,8 @@ interface ChartDetailDrawerProps {
 const QUICK_CUSTOM_TAGS = [
   '手感极佳',
   '尾杀注意',
-  '读谱初见杀',
-  '大划苦手',
+  '初见杀',
+  '滑条苦手',
   '好听必推',
   '体力消耗大',
   '已出癖暂避',
@@ -98,13 +99,13 @@ export function ChartDetailDrawer({
   const ease = chart.ease;
   const distRows = ease
     ? [
-        { label: 'MAX (101万)', rate: ease.maxRate, count: chart.chunirec!.max, color: '#fde047' },
-        { label: 'SSS+', rate: ease.sssPlusRate, count: chart.chunirec!.sssPlus, color: '#ffcf25' },
-        { label: 'SSS', rate: ease.sssRate, count: chart.chunirec!.sss, color: '#2ee6a6', avg: ease.cohortAvgRates.SSS },
-        { label: 'SS+', rate: ease.ssPlusRate, count: chart.chunirec!.ssPlus, color: '#00e5ff', avg: ease.cohortAvgRates['SS+'] },
-        { label: 'SS', rate: ease.ssRate, count: chart.chunirec!.ss, color: '#a855f7', avg: ease.cohortAvgRates.SS },
-        { label: 'AJ (All Justice)', rate: ease.ajRate, count: chart.chunirec!.aj, color: '#fb923c' },
-        { label: 'FC (Full Combo)', rate: ease.fcRate, count: chart.chunirec!.fc, color: '#f472b6' },
+        { label: 'MAX (101万)', rate: ease.maxRate, count: chart.chunirec!.max, color: '#eab308' },
+        { label: 'SSS+', rate: ease.sssPlusRate, count: chart.chunirec!.sssPlus, color: '#d97706' },
+        { label: 'SSS', rate: ease.sssRate, count: chart.chunirec!.sss, color: 'var(--accent-emerald)', avg: ease.cohortAvgRates.SSS },
+        { label: 'SS+', rate: ease.ssPlusRate, count: chart.chunirec!.ssPlus, color: 'var(--accent-sky)', avg: ease.cohortAvgRates['SS+'] },
+        { label: 'SS', rate: ease.ssRate, count: chart.chunirec!.ss, color: 'var(--accent-violet)', avg: ease.cohortAvgRates.SS },
+        { label: 'AJ (All Justice)', rate: ease.ajRate, count: chart.chunirec!.aj, color: '#f97316' },
+        { label: 'FC (Full Combo)', rate: ease.fcRate, count: chart.chunirec!.fc, color: '#ec4899' },
       ]
     : [];
 
@@ -114,17 +115,15 @@ export function ChartDetailDrawer({
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
           <div style={{ display: 'flex', gap: 14, minWidth: 0 }}>
-            <JacketThumb src={chart.jacketUrl} title={chart.title} size={82} />
+            <JacketThumb src={chart.jacketUrl} title={chart.title} size={78} />
             <div style={{ minWidth: 0 }}>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
-                <span className={`diff-badge ${chart.difficultyCode}`}>
-                  {chart.difficultyCode} {chart.level} ({chart.constant.toFixed(1)})
-                </span>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginBottom: 6 }}>
+                <DiffBadge code={chart.difficultyCode} level={chart.level} constant={chart.constant} />
                 <span className={`pool-badge ${chart.isNewPool ? 'n20' : 'b30'}`}>
-                  {chart.isNewPool ? 'NEW 20 池' : 'BEST 30 池'}
+                  {chart.isNewPool ? 'NEW 20' : 'BEST 30'}
                 </span>
                 {chart.releaseDate && (
-                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
                     国服 {chart.releaseDate}
                   </span>
                 )}
@@ -133,7 +132,7 @@ export function ChartDetailDrawer({
                 {chart.title}
               </h2>
               <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', marginTop: 3 }}>
-                {chart.artist} · 曲风 {chart.genre}
+                {chart.artist} · {chart.genre}
               </div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
                 谱师：{chart.noteDesigner} · BPM {chart.bpm}
@@ -141,7 +140,7 @@ export function ChartDetailDrawer({
             </div>
           </div>
 
-          <button className="btn btn-ghost" style={{ padding: 6 }} onClick={onClose} aria-label="关闭详情">
+          <button className="icon-btn" onClick={onClose} aria-label="关闭详情">
             <X size={16} />
           </button>
         </div>
@@ -153,14 +152,14 @@ export function ChartDetailDrawer({
           </div>
         )}
 
-        {/* Interactive Score -> Rating Simulator */}
-        <section className="deck-panel" style={{ padding: 14 }}>
+        {/* Score -> Rating Simulator */}
+        <section className="deck-panel" style={{ padding: 15 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <strong style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13.5 }}>
-              <Sliders size={15} style={{ color: 'var(--chuni-gold)' }} />
-              分数 → Rating 实时推演器
+              <Sliders size={14} style={{ color: 'var(--chuni-gold)' }} />
+              分数 → Rating 实时推演
             </strong>
-            <span className="mono" style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+            <span className="num" style={{ fontSize: 12.5, color: 'var(--text-secondary)', fontWeight: 600 }}>
               当前：{simMetrics.curScore !== null ? `${simMetrics.curScore.toLocaleString()} (${simMetrics.curSingle.toFixed(2)})` : '未游玩'}
             </span>
           </div>
@@ -191,28 +190,28 @@ export function ChartDetailDrawer({
             step={50}
             value={simScore}
             onChange={(e) => setSimScore(Number(e.target.value))}
-            style={{ width: '100%', accentColor: '#ffcf25', cursor: 'pointer' }}
+            style={{ width: '100%', accentColor: 'var(--accent-ink)', cursor: 'pointer' }}
           />
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 10 }}>
-            <div style={{ background: 'var(--bg-void)', borderRadius: 8, padding: '8px 10px' }}>
+            <div style={{ background: 'var(--bg-subtle)', borderRadius: 8, padding: '8px 10px' }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>模拟分数</div>
-              <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: 'var(--chuni-gold)' }}>
-                {simScore.toLocaleString()} <small>{simMetrics.simRank}</small>
+              <div className="num" style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--text-primary)' }}>
+                {simScore.toLocaleString()} <small className="badge-font">{simMetrics.simRank}</small>
               </div>
             </div>
-            <div style={{ background: 'var(--bg-void)', borderRadius: 8, padding: '8px 10px' }}>
+            <div style={{ background: 'var(--bg-subtle)', borderRadius: 8, padding: '8px 10px' }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>单曲 Rating / 净增</div>
-              <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: 'var(--chuni-emerald)' }}>
+              <div className="num" style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--accent-emerald)' }}>
                 {simMetrics.simSingle.toFixed(2)}{' '}
-                <small style={{ color: simMetrics.netGain > 0 ? 'var(--chuni-emerald)' : 'var(--text-muted)' }}>
+                <small style={{ color: simMetrics.netGain > 0 ? 'var(--accent-emerald)' : 'var(--text-muted)' }}>
                   (+{simMetrics.netGain.toFixed(2)})
                 </small>
               </div>
             </div>
-            <div style={{ background: 'var(--bg-void)', borderRadius: 8, padding: '8px 10px' }}>
+            <div style={{ background: 'var(--bg-subtle)', borderRadius: 8, padding: '8px 10px' }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>模拟后总 Rating</div>
-              <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: 'var(--chuni-cyan)' }}>
+              <div className="num" style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--accent-sky)' }}>
                 {simMetrics.newTotal.toFixed(2)}{' '}
                 {simMetrics.totalDelta > 0 && <small>(+{simMetrics.totalDelta.toFixed(2)})</small>}
               </div>
@@ -220,12 +219,12 @@ export function ChartDetailDrawer({
           </div>
         </section>
 
-        {/* chunirec JP Distribution */}
-        <section className="deck-panel" style={{ padding: 14 }}>
+        {/* chunirec Distribution */}
+        <section className="deck-panel" style={{ padding: 15 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <strong style={{ fontSize: 13.5 }}>日服 chunirec 人群达成分布</strong>
             {ease && (
-              <span className="mono" style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+              <span className="num" style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600 }}>
                 样本 {ease.players.toLocaleString()} 人 · 同定数 {ease.cohortSize} 曲 P{ease.easePercentiles.SSS}
               </span>
             )}
@@ -235,12 +234,12 @@ export function ChartDetailDrawer({
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {distRows.map((row) => (
                 <div key={row.label}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, marginBottom: 3 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 3 }}>
                     <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{row.label}</span>
-                    <span className="mono" style={{ color: 'var(--text-secondary)' }}>
+                    <span className="num" style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>
                       {(row.rate * 100).toFixed(1)}%
                       {row.avg !== undefined && (
-                        <span style={{ color: 'var(--text-muted)' }}>
+                        <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
                           {' '}
                           (同定数均 {(row.avg * 100).toFixed(1)}%)
                         </span>
@@ -248,7 +247,7 @@ export function ChartDetailDrawer({
                       · {row.count.toLocaleString()}人
                     </span>
                   </div>
-                  <div className="ease-bar-track" style={{ height: 7, position: 'relative' }}>
+                  <div className="ease-bar-track" style={{ height: 6, position: 'relative' }}>
                     <div
                       className="ease-bar-fill"
                       style={{ width: `${Math.min(100, row.rate * 100)}%`, background: row.color }}
@@ -262,8 +261,8 @@ export function ChartDetailDrawer({
                           bottom: 0,
                           left: `${Math.min(100, row.avg * 100)}%`,
                           width: 2,
-                          background: '#ffffff',
-                          opacity: 0.85,
+                          background: 'var(--chart-marker)',
+                          opacity: 0.75,
                         }}
                       />
                     )}
@@ -276,12 +275,14 @@ export function ChartDetailDrawer({
                   target="_blank"
                   rel="noreferrer"
                   style={{
-                    fontSize: 11.5,
-                    color: 'var(--chuni-cyan)',
+                    fontSize: 12,
+                    color: 'var(--accent-sky)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 4,
                     marginTop: 4,
+                    textDecoration: 'none',
+                    fontWeight: 600,
                   }}
                 >
                   查看 chunirec DB 原页 <ExternalLink size={12} />
@@ -295,11 +296,11 @@ export function ChartDetailDrawer({
 
         {/* 6D Note Breakdown */}
         {chart.notes && chart.noteRatios && (
-          <section className="deck-panel" style={{ padding: 14 }}>
+          <section className="deck-panel" style={{ padding: 15 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-              <strong style={{ fontSize: 13.5 }}>六维物量构成</strong>
-              <span className="mono" style={{ fontSize: 12, color: 'var(--chuni-gold)' }}>
-                TOTAL {chart.notes.total}
+              <strong style={{ fontSize: 13.5 }}>物量构成明细</strong>
+              <span className="num" style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>
+                TOTAL {chart.notes.total.toLocaleString()}
               </span>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8 }}>
@@ -313,18 +314,20 @@ export function ChartDetailDrawer({
                 <div
                   key={n.k}
                   style={{
-                    background: 'var(--bg-void)',
-                    borderTop: `2px solid ${n.col}`,
+                    background: 'var(--bg-subtle)',
+                    borderTop: `2.5px solid ${n.col}`,
                     borderRadius: 6,
-                    padding: '7px 8px',
+                    padding: '7px 6px',
                     textAlign: 'center',
                   }}
                 >
-                  <div style={{ fontSize: 10.5, color: 'var(--text-muted)', fontWeight: 700 }}>{n.k}</div>
-                  <div className="mono" style={{ fontSize: 14, fontWeight: 700, marginTop: 2 }}>
+                  <div className="badge-font" style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 700 }}>
+                    {n.k}
+                  </div>
+                  <div className="num" style={{ fontSize: 14.5, fontWeight: 700, marginTop: 2 }}>
                     {n.c}
                   </div>
-                  <div className="mono" style={{ fontSize: 10.5, color: n.col }}>
+                  <div className="num" style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 600 }}>
                     {(n.r * 100).toFixed(1)}%
                   </div>
                 </div>
@@ -335,29 +338,29 @@ export function ChartDetailDrawer({
 
         {/* WIKIWIKI Commentary */}
         {chart.wikiTags.length > 0 && (
-          <section className="deck-panel" style={{ padding: 14 }}>
-            <strong style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13.5, marginBottom: 8 }}>
-              <BookOpen size={15} style={{ color: 'var(--chuni-violet)' }} />
-              WIKIWIKI 实战倾向与解说
+          <section className="deck-panel" style={{ padding: 15 }}>
+            <strong style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13.5, marginBottom: 9 }}>
+              <BookOpen size={14} style={{ color: 'var(--accent-violet)' }} />
+              WIKIWIKI 配置倾向与解说
             </strong>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {chart.wikiTags.map((w, idx) => (
                 <div
                   key={idx}
                   style={{
-                    background: 'var(--bg-void)',
+                    background: 'var(--bg-subtle)',
                     borderRadius: 8,
                     padding: '9px 11px',
-                    borderLeft: '2px solid var(--chuni-violet)',
+                    borderLeft: '2.5px solid var(--accent-violet)',
                   }}
                 >
-                  <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 4 }}>
-                    <span className="chip wiki">★ {w.zhTag}</span>
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>原分类：{w.rawCategory}</span>
-                    {w.tier && <span style={{ fontSize: 11, color: 'var(--chuni-gold)' }}>· {w.tier}</span>}
+                  <div style={{ display: 'flex', gap: 7, alignItems: 'center', marginBottom: 4 }}>
+                    <span className="chip wiki">{w.zhTag}</span>
+                    <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>原分类：{w.rawCategory}</span>
+                    {w.tier && <span style={{ fontSize: 11.5, color: 'var(--chuni-gold)', fontWeight: 600 }}>· {w.tier}</span>}
                   </div>
                   {w.comment && (
-                    <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                    <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                       {w.comment}
                     </div>
                   )}
@@ -368,10 +371,10 @@ export function ChartDetailDrawer({
         )}
 
         {/* Custom User Tags */}
-        <section className="deck-panel" style={{ padding: 14 }}>
-          <strong style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13.5, marginBottom: 8 }}>
-            <Tag size={15} style={{ color: 'var(--chuni-gold)' }} />
-            个人自定义标签（实时保存至本地）
+        <section className="deck-panel" style={{ padding: 15 }}>
+          <strong style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13.5, marginBottom: 9 }}>
+            <Tag size={14} style={{ color: 'var(--chuni-gold)' }} />
+            个人自定义标签（本地持久化）
           </strong>
 
           <div className="tag-row" style={{ marginBottom: 10 }}>
@@ -415,7 +418,7 @@ export function ChartDetailDrawer({
               value={newTagInput}
               onChange={(e) => setNewTagInput(e.target.value)}
             />
-            <button type="submit" className="btn btn-cyan" disabled={savingTag || !newTagInput.trim()}>
+            <button type="submit" className="btn btn-primary" disabled={savingTag || !newTagInput.trim()}>
               <Plus size={14} /> 添加
             </button>
           </form>

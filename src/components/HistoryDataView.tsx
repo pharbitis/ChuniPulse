@@ -76,17 +76,25 @@ function HistoryLineSvg({ snapshots }: { snapshots: HistorySnapshot[] }) {
         const y = yOf(val);
         return (
           <g key={t}>
-            <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="rgba(148,163,184,0.14)" />
-            <text x={padL - 8} y={y + 3} textAnchor="end" fontSize="10" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">
+            <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="var(--chart-grid)" />
+            <text
+              x={padL - 8}
+              y={y + 3.5}
+              textAnchor="end"
+              fontSize="11"
+              fill="var(--text-muted)"
+              fontFamily="Barlow, sans-serif"
+              fontWeight="600"
+            >
               {val.toFixed(2)}
             </text>
           </g>
         );
       })}
 
-      <polyline fill="none" stroke="#ffcf25" strokeWidth={1.6} strokeDasharray="4 4" points={b30Pts} opacity={0.7} />
-      <polyline fill="none" stroke="#00e5ff" strokeWidth={1.6} strokeDasharray="4 4" points={n20Pts} opacity={0.75} />
-      <polyline fill="none" stroke="#2ee6a6" strokeWidth={2.6} points={totalPts} />
+      <polyline fill="none" stroke="var(--chuni-gold-bar)" strokeWidth={1.6} strokeDasharray="4 4" points={b30Pts} />
+      <polyline fill="none" stroke="var(--accent-sky)" strokeWidth={1.6} strokeDasharray="4 4" points={n20Pts} />
+      <polyline fill="none" stroke="var(--accent-emerald)" strokeWidth={2.5} points={totalPts} />
 
       {snapshots.map((s, i) => {
         const x = xOf(i);
@@ -94,10 +102,18 @@ function HistoryLineSvg({ snapshots }: { snapshots: HistorySnapshot[] }) {
         const dateLabel = s.capturedAt.slice(5, 10);
         return (
           <g key={s.id}>
-            <circle cx={x} cy={y} r={4.2} fill="#2ee6a6" stroke="#070a12" strokeWidth={1.5}>
+            <circle cx={x} cy={y} r={4.2} fill="var(--accent-emerald)" stroke="var(--chart-dot-stroke)" strokeWidth={1.8}>
               <title>{`${dateLabel}: 总 ${s.totalRating.toFixed(2)} (B30 ${s.b30Average.toFixed(2)} / N20 ${s.n20Average.toFixed(2)})`}</title>
             </circle>
-            <text x={x} y={H - 12} textAnchor="middle" fontSize="10" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">
+            <text
+              x={x}
+              y={H - 12}
+              textAnchor="middle"
+              fontSize="11"
+              fill="var(--text-muted)"
+              fontFamily="Barlow, sans-serif"
+              fontWeight="600"
+            >
               {dateLabel}
             </text>
           </g>
@@ -161,12 +177,12 @@ export function HistoryDataView({
         <div className="section-heading">
           <div>
             <h2>
-              <TrendingUp size={16} style={{ color: 'var(--chuni-emerald)' }} />
+              <TrendingUp size={16} style={{ color: 'var(--accent-emerald)' }} />
               个人 Rating 成长追踪
             </h2>
             <p>
-              绿线 = 总 Rating · 金虚线 = B30 均值 · 青虚线 = N20 均值
-              {isDemoSnapshots ? '（当前展示演示模式示例曲线，点击右侧按钮可记录真实本地快照）' : ''}
+              绿线 = 总 Rating · 金虚线 = B30 均值 · 蓝虚线 = N20 均值
+              {isDemoSnapshots ? '（当前为演示示例曲线，点击右侧按钮可记录真实本地快照）' : ''}
             </p>
           </div>
           <button type="button" className="btn btn-primary" onClick={onSaveSnapshot}>
@@ -179,30 +195,30 @@ export function HistoryDataView({
 
         {snapshots.length > 0 && (
           <div style={{ overflowX: 'auto', marginTop: 12 }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
               <thead>
                 <tr style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-subtle)' }}>
-                  <th style={{ textAlign: 'left', padding: '6px 8px' }}>记录时间</th>
-                  <th style={{ textAlign: 'left', padding: '6px 8px' }}>玩家</th>
-                  <th style={{ textAlign: 'right', padding: '6px 8px' }}>总 Rating</th>
-                  <th style={{ textAlign: 'right', padding: '6px 8px' }}>B30 均值</th>
-                  <th style={{ textAlign: 'right', padding: '6px 8px' }}>N20 均值</th>
-                  <th style={{ textAlign: 'right', padding: '6px 8px' }}>成绩数</th>
-                  <th style={{ textAlign: 'right', padding: '6px 8px' }}>操作</th>
+                  <th style={{ textAlign: 'left', padding: '7px 8px' }}>记录时间</th>
+                  <th style={{ textAlign: 'left', padding: '7px 8px' }}>玩家</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>总 Rating</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>B30 均值</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>N20 均值</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>成绩数</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>操作</th>
                 </tr>
               </thead>
-              <tbody className="mono">
+              <tbody className="num">
                 {[...snapshots].reverse().map((s) => (
-                  <tr key={s.id} style={{ borderBottom: '1px solid rgba(148,163,184,0.08)' }}>
+                  <tr key={s.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                     <td style={{ padding: '7px 8px', color: 'var(--text-secondary)' }}>{formatDateTime(s.capturedAt)}</td>
-                    <td style={{ padding: '7px 8px', fontFamily: 'var(--font-sans)' }}>{s.playerName}</td>
-                    <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--chuni-emerald)', fontWeight: 700 }}>
+                    <td style={{ padding: '7px 8px', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{s.playerName}</td>
+                    <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--accent-emerald)', fontWeight: 700 }}>
                       {s.totalRating.toFixed(2)}
                     </td>
-                    <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--chuni-gold)' }}>
+                    <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--chuni-gold)', fontWeight: 600 }}>
                       {s.b30Average.toFixed(2)}
                     </td>
-                    <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--chuni-cyan)' }}>
+                    <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--accent-sky)', fontWeight: 600 }}>
                       {s.n20Average.toFixed(2)}
                     </td>
                     <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--text-secondary)' }}>{s.scoreCount}</td>
@@ -211,7 +227,7 @@ export function HistoryDataView({
                         <button
                           type="button"
                           className="btn btn-ghost"
-                          style={{ padding: '3px 7px', color: 'var(--chuni-crimson)' }}
+                          style={{ padding: '3px 7px', color: 'var(--accent-crimson)' }}
                           onClick={() => onDeleteSnapshot(s.id)}
                           title="删除快照"
                         >
@@ -227,15 +243,17 @@ export function HistoryDataView({
         )}
       </section>
 
-      {/* Local Data Sources & Permanent Snapshot Control Center */}
+      {/* Local Data Sources */}
       <section className="deck-panel">
         <div className="section-heading">
           <div>
             <h2>
-              <Database size={16} style={{ color: 'var(--chuni-cyan)' }} />
-              本地数据缓存与同步控制中心
+              <Database size={16} style={{ color: 'var(--accent-sky)' }} />
+              本地数据缓存与同步控制
             </h2>
-            <p>所有曲库、日服水度与 WIKIWIKI 倾向库均持久化在本机 <code>data/</code> 目录，可离线秒开</p>
+            <p>
+              所有曲库、日服水度与 WIKIWIKI 倾向库均持久化在本机 <code>data/</code> 目录，可离线秒开
+            </p>
           </div>
 
           <div className="filter-group">
@@ -263,79 +281,65 @@ export function HistoryDataView({
         </div>
 
         <div className="alert-banner warn">
-          <AlertTriangle size={16} style={{ flexShrink: 0 }} />
-          <span>
-            <strong>chunirec 永久留存提示：</strong>日服 chunirec 已公告将于 <strong>2027-01-13 0:00</strong> 停服。本工具已将 EXP / MAS / ULT 全部 3,300+ 条统计持久化保存于本地 <code>data/chunirec-cache.json</code>，停服后依然可长期离线推分。
-          </span>
+          <div className="alert-banner-body">
+            <AlertTriangle size={16} style={{ color: 'var(--accent-amber)', flexShrink: 0 }} />
+            <span>
+              <strong>chunirec 永久留存提示：</strong>日服 chunirec 已公告将于 <strong>2027-01-13 0:00</strong> 停服。本工具已将 EXP / MAS / ULT 全部 3,300+ 条统计持久化保存于本地 <code>data/chunirec-cache.json</code>，停服后依然可长期离线推分。
+            </span>
+          </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 12 }}>
-          <div className="kpi-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
+          <div className="kpi-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12, background: 'var(--bg-subtle)', boxShadow: 'none' }}>
             <div>
               <div className="kpi-label">落雪查分器公共曲库 + 六维物量 + 中文别名</div>
-              <div className="kpi-val" style={{ fontSize: 22, color: 'var(--chuni-gold)' }}>
+              <div className="kpi-val" style={{ fontSize: 22 }}>
                 {catalog?.songs.length ?? 0} 曲
               </div>
               <div className="kpi-sub">
                 别名 {Object.keys(catalog?.aliases ?? {}).length} 条 · 更新于 {formatDateTime(catalog?.syncedAt)}
               </div>
             </div>
-            <button
-              type="button"
-              className="btn"
-              disabled={syncingKey !== null}
-              onClick={onSyncSongs}
-            >
-              <RefreshCw size={14} className={syncingKey === 'songs' ? 'spin' : ''} />
+            <button type="button" className="btn" disabled={syncingKey !== null} onClick={onSyncSongs}>
+              <RefreshCw size={14} />
               {syncingKey === 'songs' ? '正在同步曲库...' : '重新同步落雪曲库'}
             </button>
           </div>
 
-          <div className="kpi-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
+          <div className="kpi-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12, background: 'var(--bg-subtle)', boxShadow: 'none' }}>
             <div>
               <div className="kpi-label">chunirec 日服全曲统计 (EXP / MAS / ULT)</div>
-              <div className="kpi-val" style={{ fontSize: 22, color: 'var(--chuni-cyan)' }}>
+              <div className="kpi-val" style={{ fontSize: 22, color: 'var(--accent-sky)' }}>
                 {chunirec?.stats.length ?? 0} 谱
               </div>
               <div className="kpi-sub">本地备份于 {formatDateTime(chunirec?.syncedAt)}</div>
             </div>
-            <button
-              type="button"
-              className="btn btn-cyan"
-              disabled={syncingKey !== null}
-              onClick={onSyncChunirec}
-            >
+            <button type="button" className="btn btn-sky" disabled={syncingKey !== null} onClick={onSyncChunirec}>
               <RefreshCw size={14} />
               {syncingKey === 'chunirec' ? '正在抓取 chunirec...' : '刷新最新日服统计'}
             </button>
           </div>
 
-          <div className="kpi-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
+          <div className="kpi-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12, background: 'var(--bg-subtle)', boxShadow: 'none' }}>
             <div>
-              <div className="kpi-label">CHUNITHM WIKIWIKI 33 类实战倾向库</div>
-              <div className="kpi-val" style={{ fontSize: 22, color: 'var(--chuni-violet)' }}>
+              <div className="kpi-label">CHUNITHM WIKIWIKI 33 类配置倾向库</div>
+              <div className="kpi-val" style={{ fontSize: 22, color: 'var(--accent-violet)' }}>
                 {wikiwiki?.entries.length ?? 0} 条
               </div>
               <div className="kpi-sub">更新于 {formatDateTime(wikiwiki?.syncedAt)}</div>
             </div>
-            <button
-              type="button"
-              className="btn"
-              disabled={syncingKey !== null}
-              onClick={onSyncWikiwiki}
-            >
+            <button type="button" className="btn" disabled={syncingKey !== null} onClick={onSyncWikiwiki}>
               <RefreshCw size={14} />
-              {syncingKey === 'wikiwiki' ? '正在抓取 WIKIWIKI...' : '刷新 33 类倾向标签'}
+              {syncingKey === 'wikiwiki' ? '正在抓取 WIKIWIKI...' : '刷新 33 类配置标签'}
             </button>
           </div>
         </div>
 
-        {/* Custom Tags Import/Export */}
         <div
           style={{
             marginTop: 14,
             paddingTop: 14,
-            borderTop: '1px dashed var(--border-subtle)',
+            borderTop: '1px dashed var(--border-dashed)',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
@@ -344,7 +348,8 @@ export function HistoryDataView({
           }}
         >
           <div style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
-            个人自定义标签：已标记 <strong className="mono">{Object.keys(customTags).length}</strong> 张谱面（存储于 <code>data/custom-tags.json</code>）
+            个人自定义标签：已标记 <strong className="num">{Object.keys(customTags).length}</strong> 张谱面（存储于{' '}
+            <code>data/custom-tags.json</code>）
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" className="btn btn-ghost" onClick={handleExportTags}>

@@ -183,14 +183,14 @@
       "title": "Resolution",
       "level": "13+",
       "rawCategory": "AIR読み替え",
-      "zhTag": "AIR换手/读替",
+      "zhTag": "抬手拆解",
       "groupId": "reading-tech"
     },
     {
       "title": "《信仰》 ～ Eudaimonia",
       "level": "13+",
       "rawCategory": "AIR読み替え",
-      "zhTag": "AIR换手/读替",
+      "zhTag": "抬手拆解",
       "groupId": "reading-tech",
       "comment": "AIR-HOLDの下にノーツが置かれている盆踊りが頻発する。誘導通り取ろうとするとかなりの横移動が必要なので、読み替えたほうが楽かもしれない。"
     },
@@ -198,7 +198,7 @@
       "title": "GODLINESS",
       "level": "14",
       "rawCategory": "AIR読み替え",
-      "zhTag": "AIR换手/读替",
+      "zhTag": "抬手拆解",
       "groupId": "reading-tech",
       "comment": "誘導通りに取ると、中盤の配置が非常に押しづらい。AIRを読み替えて押すとかなり楽になる。"
     },
@@ -206,7 +206,7 @@
       "title": "ASH",
       "level": "14",
       "rawCategory": "AIR読み替え",
-      "zhTag": "AIR换手/读替",
+      "zhTag": "抬手拆解",
       "groupId": "reading-tech",
       "comment": "AIR-SLIDE付近にTAPが降る配置に加え、後半は常時AIR-HOLDによる拘束が続く。その間の地上の配置は片手のみでの処理が不可能に近いので、持ち替えるタイミングを決めて工夫しよう。"
     },
@@ -214,7 +214,7 @@
       "title": "YURUSHITE",
       "level": "15",
       "rawCategory": "AIR読み替え",
-      "zhTag": "AIR换手/读替",
+      "zhTag": "抬手拆解",
       "groupId": "reading-tech",
       "comment": "昔から存在する読み替え系認識難譜面。AIRの配置が交差前提でなければこれ程難しくはならない。"
     },
@@ -222,21 +222,21 @@
       "title": "Schrecklicher Aufstand",
       "level": "15",
       "rawCategory": "AIR読み替え",
-      "zhTag": "AIR换手/读替",
+      "zhTag": "抬手拆解",
       "groupId": "reading-tech"
     },
     {
       "title": "董卓討つべし",
       "level": "11+",
       "rawCategory": "認識難",
-      "zhTag": "认识难",
+      "zhTag": "读谱难",
       "groupId": "reading-tech"
     },
     {
       "title": "First Light",
       "level": "13+",
       "rawCategory": "認識難",
-      "zhTag": "认识难",
+      "zhTag": "读谱难",
       "groupId": "reading-tech",
       "comment": "LUMINOUSからのノーツ幅完全フリーがこれでもかというほどに悪用されており、至る所で視認性がかなり悪い。"
     },
@@ -244,21 +244,21 @@
       "title": "トリスメギストス",
       "level": "14",
       "rawCategory": "認識難",
-      "zhTag": "认识难",
+      "zhTag": "读谱难",
       "groupId": "reading-tech"
     },
     {
       "title": "Spasmodic",
       "level": "14+",
       "rawCategory": "認識難",
-      "zhTag": "认识难",
+      "zhTag": "读谱难",
       "groupId": "reading-tech"
     },
     {
       "title": "G e n g a o z o",
       "level": "14+",
       "rawCategory": "認識難",
-      "zhTag": "认识难",
+      "zhTag": "读谱难",
       "groupId": "reading-tech",
       "comment": "1小節ごとに指押しと交互トリルが切り替わる。 交互トリルは上記2曲と比べ分割もされ、より認識しづらくなっている。"
     },
@@ -266,14 +266,14 @@
       "title": "空間創造理論",
       "level": "14+",
       "rawCategory": "認識難",
-      "zhTag": "认识难",
+      "zhTag": "读谱难",
       "groupId": "reading-tech"
     },
     {
       "title": "GIGA DRIVE",
       "level": "15",
       "rawCategory": "認識難",
-      "zhTag": "认识难",
+      "zhTag": "读谱难",
       "groupId": "reading-tech",
       "comment": "全幅ノーツを用いた認識しづらい配置が多く降ってくる。交互以外の処理が求められる部分もある。"
     },
@@ -281,35 +281,35 @@
       "title": "リリーシア",
       "level": "8+",
       "rawCategory": "巻き込み回避",
-      "zhTag": "防蹭技巧",
+      "zhTag": "防蹭",
       "groupId": "reading-tech"
     },
     {
       "title": "M.S.S.Planet",
       "level": "12",
       "rawCategory": "巻き込み回避",
-      "zhTag": "防蹭技巧",
+      "zhTag": "防蹭",
       "groupId": "reading-tech"
     },
     {
       "title": "哀しみ集め",
       "level": "12+",
       "rawCategory": "巻き込み回避",
-      "zhTag": "防蹭技巧",
+      "zhTag": "防蹭",
       "groupId": "reading-tech"
     },
     {
       "title": "Charlatan",
       "level": "13",
       "rawCategory": "巻き込み回避",
-      "zhTag": "防蹭技巧",
+      "zhTag": "防蹭",
       "groupId": "reading-tech"
     },
     {
       "title": "Joe Fight",
       "level": "14",
       "rawCategory": "巻き込み回避",
-      "zhTag": "防蹭技巧",
+      "zhTag": "防蹭",
       "groupId": "reading-tech",
       "comment": "HOLD上に重なる幅広ノーツが何度も登場。SLIDEを絶対に動かさないようにしよう。"
     },
@@ -317,7 +317,7 @@
       "title": "《偏愛》 ～ Shattered Memories",
       "level": "14",
       "rawCategory": "巻き込み回避",
-      "zhTag": "防蹭技巧",
+      "zhTag": "防蹭",
       "groupId": "reading-tech",
       "comment": "中盤の細いHOLDと鍵盤が混ざった配置は非常に巻き込みやすい。"
     },
@@ -325,28 +325,28 @@
       "title": "La Flesvelka",
       "level": "13+",
       "rawCategory": "タプスラ",
-      "zhTag": "Tap-Slide大划",
+      "zhTag": "点划大滑",
       "groupId": "tap-slide"
     },
     {
       "title": "Solstånd",
       "level": "13",
       "rawCategory": "タプスラ",
-      "zhTag": "Tap-Slide大划",
+      "zhTag": "点划大滑",
       "groupId": "tap-slide"
     },
     {
       "title": "GRÄNDIR",
       "level": "13+",
       "rawCategory": "タプスラ",
-      "zhTag": "Tap-Slide大划",
+      "zhTag": "点划大滑",
       "groupId": "tap-slide"
     },
     {
       "title": "Äventyr",
       "level": "14",
       "rawCategory": "タプスラ",
-      "zhTag": "Tap-Slide大划",
+      "zhTag": "点划大滑",
       "groupId": "tap-slide",
       "comment": "古代兵器。タプスラの量は異常なものの、実は配置速度ともにシンプル。タプスラそのものに慣れるにはうってつけかもしれない。"
     },
@@ -354,7 +354,7 @@
       "title": "Yakumo >>JOINT STRUGGLE (2019 Update)",
       "level": "14+",
       "rawCategory": "タプスラ",
-      "zhTag": "Tap-Slide大划",
+      "zhTag": "点划大滑",
       "groupId": "tap-slide",
       "comment": "中盤のトリル→高速タプスラはかなりの難所。それ以外にも4鍵の良い練習になる。"
     },
@@ -362,7 +362,7 @@
       "title": "Caliburne ～Story of the Legendary sword～",
       "level": "14+",
       "rawCategory": "タプスラ",
-      "zhTag": "Tap-Slide大划",
+      "zhTag": "点划大滑",
       "groupId": "tap-slide",
       "comment": "16分割タプスラ、折り返しタプスラ、高速タプスラなど色々ある。タプスラの練習には持ってこい。"
     },
@@ -370,7 +370,7 @@
       "title": "U ARE",
       "level": "14+",
       "rawCategory": "タプスラ",
-      "zhTag": "Tap-Slide大划",
+      "zhTag": "点划大滑",
       "groupId": "tap-slide",
       "comment": "遅めのタプスラの練習になる。"
     },
@@ -378,7 +378,7 @@
       "title": "Contrapasso -inferno-",
       "level": "15",
       "rawCategory": "タプスラ",
-      "zhTag": "Tap-Slide大划",
+      "zhTag": "点划大滑",
       "groupId": "tap-slide",
       "comment": "全体的にタプスラが多い。その中でもラストのタプスラは16分割な上に非常に速く、CHUNITHM全体のタプスラ配置の中でもトップクラスの難所。"
     },
@@ -386,21 +386,21 @@
       "title": "Luminous CANDY",
       "level": "12",
       "rawCategory": "敷譜面",
-      "zhTag": "敷谱/铺面",
+      "zhTag": "长条铺底",
       "groupId": "reading-tech"
     },
     {
       "title": "星界のプレアデス",
       "level": "13",
       "rawCategory": "敷譜面",
-      "zhTag": "敷谱/铺面",
+      "zhTag": "长条铺底",
       "groupId": "reading-tech"
     },
     {
       "title": "Yume no hajimari",
       "level": "13+",
       "rawCategory": "敷譜面",
-      "zhTag": "敷谱/铺面",
+      "zhTag": "长条铺底",
       "groupId": "reading-tech",
       "comment": "最初から最後までずっと敷かれている珍しい譜面。どちらかというと後半のリズム難の方が大変かもしれない。"
     },
@@ -408,7 +408,7 @@
       "title": "《種子》 ～ Set You Free",
       "level": "13+",
       "rawCategory": "敷譜面",
-      "zhTag": "敷谱/铺面",
+      "zhTag": "长条铺底",
       "groupId": "reading-tech",
       "comment": "SLIDE上にHOLDや別のSLIDEが乗った配置が非常に多い。 「重複している部分だけ押さえておけば良い」という仕様の理解が必要。"
     },
@@ -416,7 +416,7 @@
       "title": "DRE4M1N9",
       "level": "13+",
       "rawCategory": "敷譜面",
-      "zhTag": "敷谱/铺面",
+      "zhTag": "长条铺底",
       "groupId": "reading-tech",
       "comment": "SLIDE上でHOLDやTAPを処理する地帯があり、リズム難の要素も強い。"
     },
@@ -424,7 +424,7 @@
       "title": "Brightness",
       "level": "14",
       "rawCategory": "敷譜面",
-      "zhTag": "敷谱/铺面",
+      "zhTag": "长条铺底",
       "groupId": "reading-tech",
       "comment": "後半に敷譜面が現れる。SLIDEを取った後そのまま手を離さないようにするのがコツ。青色のレインボーンで誘導があるためそれに従おう。親指でHOLDを押すようにするとやりやすい。"
     },
@@ -432,7 +432,7 @@
       "title": "TECHNOPOLIS 2085",
       "level": "14+",
       "rawCategory": "敷譜面",
-      "zhTag": "敷谱/铺面",
+      "zhTag": "长条铺底",
       "groupId": "reading-tech",
       "comment": "非常にテクニカルな譜面。「中央と両端を分業する」という考え方をこの譜面でマスターしておくと良い。"
     },
@@ -440,7 +440,7 @@
       "title": "HAELEQUIN (Original Remaster)",
       "level": "15",
       "rawCategory": "敷譜面",
-      "zhTag": "敷谱/铺面",
+      "zhTag": "长条铺底",
       "groupId": "reading-tech",
       "comment": "HOLDを押しながら難しい鍵盤を押す譜面。巻き込みやすい上に何故か鍵盤が移動する。"
     },
@@ -515,98 +515,98 @@
       "title": "Reach For The Stars",
       "level": "13",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "LibrariA",
       "level": "13",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "Fighting My Way",
       "level": "13+",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "GranFatalité",
       "level": "13+",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "システム",
       "level": "13+",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "サイバーサンダーサイダー",
       "level": "14",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "再生不能",
       "level": "14",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "SOMA TONE",
       "level": "14",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "骸骨楽団とリリア",
       "level": "14+",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "真千年女王",
       "level": "14+",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "Tuk Tuk Boshi",
       "level": "14+",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "〚献身〛 ～Paradox of Choice",
       "level": "14+",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "ERIS -Legend of Gaidelia-",
       "level": "15",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "Surveiller et punir",
       "level": "15",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack",
       "comment": "サビ以降、AIRとSLIDEで腕を交差し、内側に向かって片手で縦連をする、通称「燕返し配置」が頻出する。そこで体力を使う上に手の位置が内側すぎると後続を巻き込んでしまい、しかも他の場所でも高い技術を要求されるという全体難譜面である。"
     },
@@ -614,14 +614,14 @@
       "title": "Scythe of Death",
       "level": "15",
       "rawCategory": "縦連(腕押し)",
-      "zhTag": "腕押纵连",
+      "zhTag": "硬抗纵连",
       "groupId": "jack"
     },
     {
       "title": "JET",
       "level": "12",
       "rawCategory": "全押し",
-      "zhTag": "全押技巧",
+      "zhTag": "全押处理",
       "groupId": "reading-tech",
       "comment": "ラスサビで8分間隔の全押しで通る配置が降ってくる。最後の三連続(擦りでもAJ通過できる)にも気をつけて取ろう。"
     },
@@ -629,14 +629,14 @@
       "title": "SON OF SUN",
       "level": "14",
       "rawCategory": "全押し",
-      "zhTag": "全押技巧",
+      "zhTag": "全押处理",
       "groupId": "reading-tech"
     },
     {
       "title": "volcanic",
       "level": "14",
       "rawCategory": "全押し",
-      "zhTag": "全押技巧",
+      "zhTag": "全押处理",
       "groupId": "reading-tech",
       "comment": "後半、非常に長い8分間隔の全押し縦連が続く。リズムキープの方が大変かもしれない。"
     },
@@ -644,21 +644,21 @@
       "title": "愛迷エレジー",
       "level": "12+",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch"
     },
     {
       "title": "Infantoon Fantasy",
       "level": "13",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch"
     },
     {
       "title": "ハルシナイト",
       "level": "13+",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch",
       "comment": "高速FLICKが頻出する。しっかりと擦り切らないとATTACKが出やすい。"
     },
@@ -666,42 +666,42 @@
       "title": "ザムザ",
       "level": "13+",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch"
     },
     {
       "title": "oboro",
       "level": "13+",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch"
     },
     {
       "title": "《逃避》 ～ The Deserter",
       "level": "13+",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch"
     },
     {
       "title": "燃えてもエンジョイ！宛城、炎上！！",
       "level": "14",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch"
     },
     {
       "title": "bubble attack",
       "level": "14",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch"
     },
     {
       "title": "luminoid love PART2",
       "level": "14",
       "rawCategory": "フリック",
-      "zhTag": "Flick划键",
+      "zhTag": "划键",
       "groupId": "flick-scratch",
       "comment": "ノーツ内訳がFLICKに大きく偏っている。フリックスライドやフリック縦連が非常に多い。"
     },
@@ -709,7 +709,7 @@
       "title": "RELOAD",
       "level": "11",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan",
       "comment": "4分キックとシンセ主旋律の混フレ。キック側にAIRがついているのが厄介。"
     },
@@ -717,21 +717,21 @@
       "title": "自分勝手Dazzling",
       "level": "12",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "僕の戦争",
       "level": "12+",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Glory Steady Go!",
       "level": "12+",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan",
       "comment": "中盤に分割TAP混じりの混フレあり。 混フレ自体は短いが、曲自体も短いため集中して練習することは可能。"
     },
@@ -739,21 +739,21 @@
       "title": "天ノ弱",
       "level": "13+",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "SNIPE WHOLE",
       "level": "13+",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "逃げろ！サテライトキャンパス！！",
       "level": "13+",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan",
       "comment": "序盤に片手で8分+もう片手でリズムを刻む配置が左右1回ずつ飛んでくる。BPMもかなり早いため、適正帯だと苦戦するかもしれない。"
     },
@@ -761,28 +761,28 @@
       "title": "The wheel to the right",
       "level": "14",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Sunlight Starlight",
       "level": "14",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Nhelv",
       "level": "14+",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Trackless wilderness",
       "level": "14+",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan",
       "comment": "代表的な混フレ譜面の一つ。左右に2回ずつドラム合わせの混フレが飛んでくる。BPMも217と早いが、微縦連が無いだけ押しやすいかもしれない。"
     },
@@ -790,7 +790,7 @@
       "title": "Cult future",
       "level": "15",
       "rawCategory": "混フレ",
-      "zhTag": "混拍/分脑",
+      "zhTag": "分脑混拍",
       "groupId": "rhythm-soflan",
       "comment": "終盤に16分片手トリル+微縦連混じりのリズムという前代未聞の混フレが登場。そこだけで難易度を大きく上げている。"
     },
@@ -798,7 +798,7 @@
       "title": "ENDYMION",
       "level": "12+",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina",
       "comment": "BPM440(220)でありながらの8分、16分が常に置かれている。 『 Rebellion 』( ADVANCED )よりも密度は段違いに高い。"
     },
@@ -806,42 +806,42 @@
       "title": "ラブって♡ジュエリー♪えんじぇる☆ブレイク！！",
       "level": "13",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina"
     },
     {
       "title": "輪廻転生",
       "level": "13+",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina"
     },
     {
       "title": "エンドマークに希望と涙を添えて ～イロドリミドリアレンジ～",
       "level": "13+",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina"
     },
     {
       "title": "MAXRAGE",
       "level": "14",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina"
     },
     {
       "title": "バカ通信",
       "level": "14+",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina"
     },
     {
       "title": "Tempestissimo",
       "level": "14+",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina",
       "comment": "BPM231。物量の多さに加え、総じて上にも横にも腕の移動量が多い譜面。"
     },
@@ -849,7 +849,7 @@
       "title": "Cthugha",
       "level": "14+",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina",
       "comment": "BPM213。8分全押しを続けたりFLICK階段による横移動が非常に多い譜面。"
     },
@@ -857,7 +857,7 @@
       "title": "Exitium",
       "level": "15",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina",
       "comment": "BPM260。物量全振り譜面。最後のトリルは擦るとATTACKが出るようになっている。"
     },
@@ -865,7 +865,7 @@
       "title": "アポカリプスに反逆の焔を焚べろ",
       "level": "15",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina",
       "comment": "抜けやすい擦り配置とBPM333の8分・12分・基本的な配置の16分を兼ね備えた譜面。"
     },
@@ -873,7 +873,7 @@
       "title": "雪男",
       "level": "15",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina",
       "comment": "物量に全てを賭けた譜面。気合と体力で解決しよう。"
     },
@@ -881,7 +881,7 @@
       "title": "OUTRAGE",
       "level": "15",
       "rawCategory": "物量",
-      "zhTag": "物量体力",
+      "zhTag": "体力物量",
       "groupId": "stamina",
       "comment": "擦りやトリル、AIR絡みでとにかく腕を動かし続けなければならない。BPMの関係で多くのノーツに早アタ判定が残されているので、繋げきるには相当な体力が必要。"
     },
@@ -889,35 +889,35 @@
       "title": "L'épisode",
       "level": "12",
       "rawCategory": "小粒",
-      "zhTag": "小粒精准",
+      "zhTag": "小键精准",
       "groupId": "keyboard"
     },
     {
       "title": "Presence",
       "level": "12+",
       "rawCategory": "小粒",
-      "zhTag": "小粒精准",
+      "zhTag": "小键精准",
       "groupId": "keyboard"
     },
     {
       "title": "elegante",
       "level": "13+",
       "rawCategory": "小粒",
-      "zhTag": "小粒精准",
+      "zhTag": "小键精准",
       "groupId": "keyboard"
     },
     {
       "title": "〚回帰〛 ～Scherzo ~フォルトゥーナの悪戯~",
       "level": "13+",
       "rawCategory": "小粒",
-      "zhTag": "小粒精准",
+      "zhTag": "小键精准",
       "groupId": "keyboard"
     },
     {
       "title": "My First Phone",
       "level": "14",
       "rawCategory": "小粒",
-      "zhTag": "小粒精准",
+      "zhTag": "小键精准",
       "groupId": "keyboard",
       "comment": "巻き込みやすい配置が非常に多く厄介。隣接した8分ノーツの厄介さを味わうことになる。"
     },
@@ -925,7 +925,7 @@
       "title": "L'épisode",
       "level": "14+",
       "rawCategory": "小粒",
-      "zhTag": "小粒精准",
+      "zhTag": "小键精准",
       "groupId": "keyboard",
       "comment": "全てのノーツが1/8サイズであり、非常に巻き込みやすい譜面。擦るにしても絶妙な速度で大変。"
     },
@@ -933,7 +933,7 @@
       "title": "《本能》 ～ ReCoda",
       "level": "14+",
       "rawCategory": "小粒",
-      "zhTag": "小粒精准",
+      "zhTag": "小键精准",
       "groupId": "keyboard",
       "comment": "どちらかというと抜けやすい譜面。手をいっぱいに広げよう。"
     },
@@ -941,7 +941,7 @@
       "title": "Daphnis",
       "level": "15+",
       "rawCategory": "小粒",
-      "zhTag": "小粒精准",
+      "zhTag": "小键精准",
       "groupId": "keyboard",
       "comment": "小粒鍵盤の極致。抜けやすく巻き込みやすく、移動両手トリルや6鍵なども。"
     },
@@ -995,35 +995,35 @@
       "title": "GOLDEN RULE",
       "level": "11+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair"
     },
     {
       "title": "Counselor",
       "level": "12",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair"
     },
     {
       "title": "Xevel",
       "level": "12",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair"
     },
     {
       "title": "Dengeki Tube",
       "level": "12+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair"
     },
     {
       "title": "Altale",
       "level": "13+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair",
       "comment": "長期に渡るトリルや拘束トリル、1部に片手トリルもある。 配置自体はシンプルなため、様々のトリルの総まとめかつ上級に向けての練習曲。"
     },
@@ -1031,7 +1031,7 @@
       "title": "みなえをチェック！",
       "level": "13+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair",
       "comment": "HOLD拘束中トリルの練習になる。"
     },
@@ -1039,21 +1039,21 @@
       "title": "絶対一生これで生きていく！",
       "level": "13+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair"
     },
     {
       "title": "Nijirate Fanatics",
       "level": "13+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair"
     },
     {
       "title": "ラクガキスト",
       "level": "14",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair",
       "comment": "古の稼ぎ譜面。トリルの他に、タプスラや4鍵の練習にもオススメ。"
     },
@@ -1061,7 +1061,7 @@
       "title": "Super Lovely (Heavenly Remix)",
       "level": "14",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair",
       "comment": "サビでFLICK混じりの長いトリルが降ってくる。表拍の手が入れ替わる際に指押しが挟まるため注意。"
     },
@@ -1069,14 +1069,14 @@
       "title": "Steamed on the Beat",
       "level": "14",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair"
     },
     {
       "title": "XL TECHNO -More Dance Remix-",
       "level": "14+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair",
       "comment": "みんな大好きテクノリミ。リズムキープが一番大事。"
     },
@@ -1084,7 +1084,7 @@
       "title": "Longinus",
       "level": "14+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair",
       "comment": "BPM212ながらトリルが延々と降ってくる。分割位置をきちんと意識しないと抜けがち。終盤の微縦連も大変。"
     },
@@ -1092,7 +1092,7 @@
       "title": "Southern Cross",
       "level": "14+",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair",
       "comment": "分割トリル、片手トリル、重なりトリルなど、サビからはほとんど休憩無しで様々なトリルを体験できる。"
     },
@@ -1100,7 +1100,7 @@
       "title": "otorii INNOVATED -[i]3-",
       "level": "15",
       "rawCategory": "トリル",
-      "zhTag": "基础交互",
+      "zhTag": "交互",
       "groupId": "trill-stair"
     },
     {
@@ -1322,21 +1322,21 @@
       "title": "The ether",
       "level": "11+",
       "rawCategory": "ホールド＆スライド",
-      "zhTag": "长条与蛇",
+      "zhTag": "长条滑条",
       "groupId": "tap-slide"
     },
     {
       "title": "CHAOS",
       "level": "13+",
       "rawCategory": "ホールド＆スライド",
-      "zhTag": "长条与蛇",
+      "zhTag": "长条滑条",
       "groupId": "tap-slide"
     },
     {
       "title": "Teriqma",
       "level": "14+",
       "rawCategory": "ホールド＆スライド",
-      "zhTag": "长条与蛇",
+      "zhTag": "长条滑条",
       "groupId": "tap-slide",
       "comment": "終始片手3鍵でホールドを捌く配置が登場する。ホールドで拘束されているところにホールドやタップが降ってくることもあり、巻き込みにも注意を払わなければならない。"
     },
@@ -1344,7 +1344,7 @@
       "title": "月の光",
       "level": "14+",
       "rawCategory": "ホールド＆スライド",
-      "zhTag": "长条与蛇",
+      "zhTag": "长条滑条",
       "groupId": "tap-slide"
     },
     {
@@ -1488,7 +1488,7 @@
       "title": "GAME IS LIFE",
       "level": "13",
       "rawCategory": "インペリ配置",
-      "zhTag": "Imperishable配置",
+      "zhTag": "抬手乱打",
       "groupId": "reading-tech",
       "comment": "最後にインペリ配置が登場する。"
     },
@@ -1496,21 +1496,21 @@
       "title": "010",
       "level": "13+",
       "rawCategory": "インペリ配置",
-      "zhTag": "Imperishable配置",
+      "zhTag": "抬手乱打",
       "groupId": "reading-tech"
     },
     {
       "title": "BlazinG AIR",
       "level": "14",
       "rawCategory": "インペリ配置",
-      "zhTag": "Imperishable配置",
+      "zhTag": "抬手乱打",
       "groupId": "reading-tech"
     },
     {
       "title": "初音天地開闢神話",
       "level": "14+",
       "rawCategory": "インペリ配置",
-      "zhTag": "Imperishable配置",
+      "zhTag": "抬手乱打",
       "groupId": "reading-tech",
       "comment": "中盤に長いインペリ配置の発狂がある。"
     },
@@ -1518,7 +1518,7 @@
       "title": "Imperishable Night 2006 (2016 Refine)",
       "level": "14+",
       "rawCategory": "インペリ配置",
-      "zhTag": "Imperishable配置",
+      "zhTag": "抬手乱打",
       "groupId": "reading-tech",
       "comment": "インペリ配置の元祖。"
     },
@@ -1526,135 +1526,135 @@
       "title": "Hainuwele",
       "level": "14+",
       "rawCategory": "インペリ配置",
-      "zhTag": "Imperishable配置",
+      "zhTag": "抬手乱打",
       "groupId": "reading-tech"
     },
     {
       "title": "シンデレラ",
       "level": "12",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "Catch the Wave",
       "level": "12",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "Splash Dance!!",
       "level": "12",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide",
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina",
       "comment": "布部分が横に移動し、端FLICKが使えない箇所がある。しっかり擦ろう。"
     },
     {
       "title": "青春サイダー",
       "level": "12+",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide",
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina",
       "comment": "一番有名な布配置譜面かもしれない。配置も非常に単純なため、まずはこの譜面で慣れると良い。"
     },
     {
       "title": "Endless Seeker",
       "level": "13",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "NYAN-NYA, More! ラブシャイン、Chu♥",
       "level": "13",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "A-Yah-YAh-YaH-YAH!",
       "level": "13+",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "Jack the GAME",
       "level": "13+",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "ONE SAME GOAL",
       "level": "13+",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "JIGOKU STATION CENTRAL GATE",
       "level": "14",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "Fidget Dancer",
       "level": "14",
       "rawCategory": "布配置",
-      "zhTag": "布配置/交错滑键",
-      "groupId": "tap-slide"
+      "zhTag": "挥臂甩手",
+      "groupId": "stamina"
     },
     {
       "title": "いーあるふぁんくらぶ",
       "level": "11",
       "rawCategory": "盆踊り",
-      "zhTag": "盆踊り抬手",
+      "zhTag": "交替大抬手",
       "groupId": "stamina"
     },
     {
       "title": "モア！ジャンプ！モア！",
       "level": "13",
       "rawCategory": "盆踊り",
-      "zhTag": "盆踊り抬手",
+      "zhTag": "交替大抬手",
       "groupId": "stamina"
     },
     {
       "title": "エンドマークに希望と涙を添えて ～イロドリミドリアレンジ～",
       "level": "13+",
       "rawCategory": "盆踊り",
-      "zhTag": "盆踊り抬手",
+      "zhTag": "交替大抬手",
       "groupId": "stamina"
     },
     {
       "title": "SON OF SUN",
       "level": "13+",
       "rawCategory": "盆踊り",
-      "zhTag": "盆踊り抬手",
+      "zhTag": "交替大抬手",
       "groupId": "stamina"
     },
     {
       "title": "Cyaegha",
       "level": "14",
       "rawCategory": "盆踊り",
-      "zhTag": "盆踊り抬手",
+      "zhTag": "交替大抬手",
       "groupId": "stamina"
     },
     {
       "title": "Oshama Scramble! (Cranky Remix)",
       "level": "14",
       "rawCategory": "盆踊り",
-      "zhTag": "盆踊り抬手",
+      "zhTag": "交替大抬手",
       "groupId": "stamina"
     },
     {
       "title": "Ruler Count, Zero",
       "level": "10+",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan",
       "comment": "実質BPM266。上のロウワーと比べるとハネ自体は少ないが、赤譜面ながら6・8・12分が入り混じりリズム難や配置難要素が強い。"
     },
@@ -1662,14 +1662,14 @@
       "title": "ミラクルペイント",
       "level": "12",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "迷える薔薇に終わらぬ夜を",
       "level": "12+",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan",
       "comment": "他の譜面でも散見される様々な配置が登場する。これを安定して捌けるならば基本的な配置は問題ないだろう。"
     },
@@ -1677,21 +1677,21 @@
       "title": "La Baguette Magique",
       "level": "13",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Fallin' Darlin' Rollin'",
       "level": "13",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "チュルリラ・チュルリラ・ダッダッダ！",
       "level": "13+",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan",
       "comment": "小粒＋交差＋ハネリズムという13+にしては相当の難所が存在。"
     },
@@ -1699,35 +1699,35 @@
       "title": "Secret Sleuth",
       "level": "13+",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Paqqin",
       "level": "13+",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Spiral Fortune",
       "level": "13+",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Vibes 2k20",
       "level": "14",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "眠れぬ夜君を想フ",
       "level": "14",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan",
       "comment": "拘束付きや巻き込みやすい配置などのハネリズムのオンパレード。"
     },
@@ -1735,7 +1735,7 @@
       "title": "crazy (about you)",
       "level": "14",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan",
       "comment": "小粒中心のハネリズム譜面。巻き込みやすいため注意。"
     },
@@ -1743,56 +1743,56 @@
       "title": "Valsqotch",
       "level": "14+",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Swift Swing",
       "level": "14+",
       "rawCategory": "ハネリズム",
-      "zhTag": "摇摆节奏",
+      "zhTag": "摇摆拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "異星にいこうね",
       "level": "11",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "サウンドプレイヤー",
       "level": "13",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "アプリコット",
       "level": "13+",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "モノクロトワイライト",
       "level": "13+",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Be4Step",
       "level": "13+",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Random",
       "level": "14",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan",
       "comment": "ズレ幅が比較的大きいため、ある程度きちんと押す必要がある。"
     },
@@ -1800,14 +1800,14 @@
       "title": "Daphnis",
       "level": "14",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "BlythE",
       "level": "15",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan",
       "comment": "移植元のようなジャラ鍵盤譜面。丁寧に。"
     },
@@ -1815,28 +1815,28 @@
       "title": "チューリングの跡",
       "level": "15",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "hyperreality",
       "level": "15",
       "rawCategory": "微ズレ",
-      "zhTag": "微错位",
+      "zhTag": "微错拍",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "こちら、幸福安心委員会です。",
       "level": "11",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech"
     },
     {
       "title": "夕暮れワンルーム",
       "level": "12",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech",
       "comment": "HOLD・SLIDEの交差配置がサビ周りに登場する。 交差配置自体はかなり見やすいが、途中の7鍵HOLDに注意。"
     },
@@ -1844,28 +1844,28 @@
       "title": "卑怯戦隊うろたんだー",
       "level": "12+",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech"
     },
     {
       "title": "ECHO",
       "level": "12+",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech"
     },
     {
       "title": "イガク",
       "level": "13+",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech"
     },
     {
       "title": "Rush B",
       "level": "13+",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech",
       "comment": "交差×布 という独特な配置が登場し、終盤も交差想定の配置が連続で現れる。"
     },
@@ -1873,14 +1873,14 @@
       "title": "時の冒険者",
       "level": "13+",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech"
     },
     {
       "title": "Moon of Noon",
       "level": "14",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech",
       "comment": "誘導通りに取らないと手が絡まる譜面。CHUNITHMに慣れていないと相当に厳しい。"
     },
@@ -1888,14 +1888,14 @@
       "title": "ガチ恋ラビリンス",
       "level": "14",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech"
     },
     {
       "title": "チューリングの跡",
       "level": "14",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech",
       "comment": "後半にクロスしながら拘束トリルを押す誘導のある変な配置が飛んでくる。意外と誘導通りに取った方が楽。"
     },
@@ -1903,63 +1903,63 @@
       "title": "Megameteor",
       "level": "15",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech"
     },
     {
       "title": "超MANJIラッシュ",
       "level": "15",
       "rawCategory": "交差",
-      "zhTag": "跨手/交差",
+      "zhTag": "交叉出张",
       "groupId": "reading-tech"
     },
     {
       "title": "カノン",
       "level": "12+",
       "rawCategory": "拘束",
-      "zhTag": "拘束配置",
+      "zhTag": "长按拘束",
       "groupId": "keyboard"
     },
     {
       "title": "砂漠のハンティングガール♡",
       "level": "12+",
       "rawCategory": "拘束",
-      "zhTag": "拘束配置",
+      "zhTag": "长按拘束",
       "groupId": "keyboard"
     },
     {
       "title": "Survive",
       "level": "13+",
       "rawCategory": "拘束",
-      "zhTag": "拘束配置",
+      "zhTag": "长按拘束",
       "groupId": "keyboard"
     },
     {
       "title": "Ignition",
       "level": "13+",
       "rawCategory": "拘束",
-      "zhTag": "拘束配置",
+      "zhTag": "长按拘束",
       "groupId": "keyboard"
     },
     {
       "title": "ベースラインやってる？笑",
       "level": "14",
       "rawCategory": "拘束",
-      "zhTag": "拘束配置",
+      "zhTag": "长按拘束",
       "groupId": "keyboard"
     },
     {
       "title": "白光に響く生命の叫び",
       "level": "14",
       "rawCategory": "拘束",
-      "zhTag": "拘束配置",
+      "zhTag": "长按拘束",
       "groupId": "keyboard"
     },
     {
       "title": "Therapeutic Hoedown",
       "level": "14",
       "rawCategory": "拘束",
-      "zhTag": "拘束配置",
+      "zhTag": "长按拘束",
       "groupId": "keyboard",
       "comment": "開幕の細HOLD拘束をはじめ、拘束配置が非常に多い。そもそも譜面の癖が強く、見慣れない配置が多いため、相応の対策は必須。"
     },
@@ -1967,7 +1967,7 @@
       "title": "とあちゃんのおもちゃ箱",
       "level": "14+",
       "rawCategory": "拘束",
-      "zhTag": "拘束配置",
+      "zhTag": "长按拘束",
       "groupId": "keyboard"
     },
     {
@@ -2025,14 +2025,14 @@
       "title": "お空のニュークリアフュージョン道場",
       "level": "13+",
       "rawCategory": "擦り",
-      "zhTag": "擦键技巧",
+      "zhTag": "擦键",
       "groupId": "flick-scratch"
     },
     {
       "title": "Love's Theme of BADASS ～バッド・アス 愛のテーマ～",
       "level": "14",
       "rawCategory": "擦り",
-      "zhTag": "擦键技巧",
+      "zhTag": "擦键",
       "groupId": "flick-scratch",
       "comment": "サビからはひたすら長いFLICK縦連を擦り続ける必要がある。しっかり左右の端までエイム合わせることを意識。"
     },
@@ -2040,14 +2040,14 @@
       "title": "激烈!!!!ファミレスガールは帰しま1000!!!!",
       "level": "14",
       "rawCategory": "擦り",
-      "zhTag": "擦键技巧",
+      "zhTag": "擦键",
       "groupId": "flick-scratch"
     },
     {
       "title": "ラストピースに祝福と栄光を",
       "level": "14",
       "rawCategory": "擦り",
-      "zhTag": "擦键技巧",
+      "zhTag": "擦键",
       "groupId": "flick-scratch",
       "comment": "序盤からBPM280の16分縦連が降ってくる。密度が高いため擦るのに体力を削られるため、円形をなぞる様に擦れば体力消費が減らせるかもしれない。"
     },
@@ -2055,14 +2055,14 @@
       "title": "ノーライ",
       "level": "14+",
       "rawCategory": "擦り",
-      "zhTag": "擦键技巧",
+      "zhTag": "擦键",
       "groupId": "flick-scratch"
     },
     {
       "title": "赤壁、大炎上！！",
       "level": "15",
       "rawCategory": "擦り",
-      "zhTag": "擦键技巧",
+      "zhTag": "擦键",
       "groupId": "flick-scratch",
       "comment": "長い縦連を擦り続けたり、擦っている最中に手を持ち替えたり、とんでもないタプスラが飛んできたりと擦りの究極体とも呼べる譜面。体力消費もかなり激しい。"
     },

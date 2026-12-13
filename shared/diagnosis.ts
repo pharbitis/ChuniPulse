@@ -157,42 +157,42 @@ export function analyzePlayerSkill(
   const radar: RadarDimension[] = [
     computeDim(
       'tap',
-      '键力 / TAP',
-      'TAP 键力',
+      '键盘底力',
+      '键盘 TAP',
       '高 TAP 占比谱面表现（交互、楼梯、指押基本功）',
       notePlays.filter((p) => p.chart.noteRatios!.tapRatio >= tapThresh)
     ),
     computeDim(
       'slide',
-      '滑键 / SLIDE',
-      'SLIDE 滑键',
-      '高 SLIDE 占比谱面表现（大划、蛇条、防脱手）',
+      '滑条控制',
+      '滑条 SLIDE',
+      '高 SLIDE 占比谱面表现（长滑条、点划、防脱手）',
       notePlays.filter((p) => p.chart.noteRatios!.slideRatio >= slideThresh)
     ),
     computeDim(
       'air',
-      '抬手 / AIR',
-      'AIR 抬手',
+      '抬手协调',
+      '抬手 AIR',
       '高 AIR 占比谱面表现（双臂协调、空中拍击体能）',
       notePlays.filter((p) => p.chart.noteRatios!.airRatio >= airThresh)
     ),
     computeDim(
       'flick',
-      '划键 / FLICK',
-      'FLICK 划键',
+      '划键擦键',
+      '划键 FLICK',
       '高 FLICK 占比谱面表现（擦键、划键防出蹭）',
       notePlays.filter((p) => p.chart.noteRatios!.flickRatio >= flickThresh)
     ),
     computeDim(
       'stamina',
-      '物量 / 耐力',
+      '物量耐力',
       '物量耐力',
       '大物量谱面持续输出与后半段稳态保持能力',
       notePlays.filter((p) => p.chart.notes!.total >= totalThresh)
     ),
     computeDim(
       'bpm',
-      '高速 / BPM',
+      '高速适应',
       '高速 BPM',
       `BPM ≥ ${Math.round(bpmThresh)} 高速谱面的读谱与手速适应力`,
       plays.filter((p) => p.chart.bpm >= bpmThresh)
@@ -232,7 +232,9 @@ export function analyzePlayerSkill(
       verdict: avgResidual >= 0.08 ? 'strength' : avgResidual <= -0.08 ? 'weakness' : 'neutral',
     });
   }
-  tagPerformance.sort((a, b) => a.avgResidual - b.avgResidual);
+  // Sort by confidence-weighted residual so large-sample patterns rank above 2-chart noise
+  const weightedScore = (t: TagPerformance) => t.avgResidual * (t.sampleCount / (t.sampleCount + 3));
+  tagPerformance.sort((a, b) => weightedScore(a) - weightedScore(b));
 
   // 3. Constant Buckets (0.5 wide from 11.0 to 15.5)
   const bucketMap = new Map<string, { min: number; max: number; plays: AnalyzedPlay[] }>();
@@ -302,7 +304,7 @@ export function analyzePlayerSkill(
     playstyle = {
       archetype: 'limit-pusher',
       label: '硬核越级型',
-      summary: `你偏好挑战高定数谱面（Bests 均定数 ${avgConstantInBests.toFixed(2)}），但 SSS 占比仅 ${(avgSssRatioInBests * 100).toFixed(0)}%；把现有 1,005,000~1,007,499 的曲目补上 SSS 能瞬间吃到最高斜率红利。`,
+      summary: `你偏好挑战高定数谱面（Bests 均定数 ${avgConstantInBests.toFixed(2)}），但 SSS 占比仅 ${(avgSssRatioInBests * 100).toFixed(0)}%；把现有卡在 SS+ 的曲目补上 SSS，是当前涨分最快的方式。`,
       avgSssRatioInBests: Number(avgSssRatioInBests.toFixed(3)),
       avgConstantInBests: Number(avgConstantInBests.toFixed(2)),
       constantSpread: Number(constantSpread.toFixed(2)),
@@ -418,7 +420,7 @@ export function analyzePlayerSkill(
     });
   }
 
-  // Prescription B: High-slope SS+ -> SSS conversion goldmine
+  // Prescription B: SS+ -> SSS close-to-goal upgrades
   const highSlopePlays = plays
     .filter((p) => isInHighSlopeZone(p.score) && p.pool !== 'other')
     .sort((a, b) => (1007500 - a.score) - (1007500 - b.score));
@@ -429,10 +431,10 @@ export function analyzePlayerSkill(
     prescriptions.push({
       id: 'rx-high-slope',
       priority: 'high',
-      category: '高斜率收割',
-      title: `Bests 内有 ${highSlopePlays.length} 首卡在 SS+→SSS 黄金斜率区`,
+      category: '临门补分',
+      title: `B50 内有 ${highSlopePlays.length} 首卡在 SS+，离 SSS 仅一步之遥`,
       summary:
-        '1,005,000 ~ 1,007,500 是 CHUNITHM 全区间单分收益最高的区段（每涨 50 分即 +0.01 单曲 Rating，斜率是其他区间的 2 倍）。优先把下面几首补到 SSS 可迅速推高总分。',
+        '这些曲目已经打到 1,005,000 以上，对谱面整体已经熟悉。优先把它们补上 1,007,500（SSS），单位投入的推分效率最高。',
       evidence: `前 6 首补满 SSS 预计合计可净增 +${totalPotential.toFixed(2)} 单曲 Rating（约 +${(totalPotential / 50).toFixed(2)} 总分）`,
       practiceCharts: highSlopePlays.slice(0, 6).map((p) => ({
         chart: p.chart,
@@ -458,7 +460,7 @@ export function analyzePlayerSkill(
     };
     const dimAdvice: Record<RadarDimension['id'], string> = {
       tap: '建议在比当前均定数低 0.4~0.8 的高 TAP 谱面上练习 4 键拆指与手部放松，减少全押糊键。',
-      slide: '建议刻意关注大划与蛇条起终点判定及滑行速度，多练中低定数高 SLIDE / Tap-Slide 谱面消除掉尾与蹭键。',
+      slide: '建议刻意关注长滑条与点划起终点判定及滑行速度，多练中低定数高 SLIDE 谱面消除掉尾与蹭键。',
       air: '建议注意抬手节奏与下落拍击幅度，避免过度挥臂消耗体力导致后半段节奏飘移。',
       flick: '划键不必过度用力，采用轻巧横向轻扫并配合手指就近衔接下一拍落点，降低出蹭率。',
       stamina: '大物量谱面容易后半段崩盘，建议先用低 0.5 定数的长物量曲训练脱力匀速击打。',

@@ -126,7 +126,7 @@ describe('External HTML Parsers', () => {
       difficulty: 'ULT',
       level: '14+',
       rawCategory: 'タプスラ',
-      zhTag: 'Tap-Slide大划',
+      zhTag: '点划大滑',
       groupId: 'tap-slide',
     });
   });

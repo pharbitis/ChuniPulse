@@ -68,13 +68,13 @@ export function AuthModal({
         <div className="section-heading" style={{ marginBottom: 16 }}>
           <div>
             <h2>
-              <KeyRound size={18} style={{ color: 'var(--chuni-gold)' }} />
+              <KeyRound size={17} style={{ color: 'var(--chuni-gold)' }} />
               接入落雪查分器（LXNS）
             </h2>
-            <p>所有密钥仅经由本机 127.0.0.1 代理请求落雪官方接口，不上传任何第三方服务器</p>
+            <p>所有密钥仅经由本机 127.0.0.1 代理请求落雪官方接口，不上传第三方服务器</p>
           </div>
-          <button className="btn btn-ghost" style={{ padding: 6 }} onClick={onClose} aria-label="关闭">
-            <X size={16} />
+          <button className="icon-btn" onClick={onClose} aria-label="关闭">
+            <X size={15} />
           </button>
         </div>
 
@@ -82,7 +82,7 @@ export function AuthModal({
           <button
             type="button"
             className={`seg-btn ${mode === 'personal' ? 'active' : ''}`}
-            style={{ flex: 1, padding: '8px 12px' }}
+            style={{ flex: 1, padding: '7px 12px' }}
             onClick={() => {
               setMode('personal');
               setErrMsg(null);
@@ -94,7 +94,7 @@ export function AuthModal({
           <button
             type="button"
             className={`seg-btn ${mode === 'dev' ? 'active' : ''}`}
-            style={{ flex: 1, padding: '8px 12px' }}
+            style={{ flex: 1, padding: '7px 12px' }}
             onClick={() => {
               setMode('dev');
               setErrMsg(null);
@@ -113,9 +113,27 @@ export function AuthModal({
 
         {mode === 'personal' ? (
           <form onSubmit={handlePersonalSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ fontSize: 12, color: 'var(--text-secondary)', background: 'rgba(0,229,255,0.06)', border: '1px solid rgba(0,229,255,0.2)', borderRadius: 8, padding: '10px 12px' }}>
-              <strong style={{ color: 'var(--chuni-cyan)' }}>获取步骤：</strong>
-              登录 <a href="https://maimai.lxns.net" target="_blank" rel="noreferrer" style={{ color: 'var(--chuni-gold)' }}>maimai.lxns.net</a> → 账号设置 → 复制「个人 API 密钥（X-User-Token）」粘贴到下方即可拉取完整成绩。
+            <div
+              style={{
+                fontSize: 12.5,
+                color: 'var(--text-secondary)',
+                background: 'var(--accent-sky-bg)',
+                border: '1px solid var(--accent-sky-border)',
+                borderRadius: 8,
+                padding: '10px 12px',
+              }}
+            >
+              <strong style={{ color: 'var(--accent-sky)' }}>获取步骤：</strong>
+              登录{' '}
+              <a
+                href="https://maimai.lxns.net"
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: 'var(--accent-sky)', fontWeight: 600 }}
+              >
+                maimai.lxns.net
+              </a>{' '}
+              → 账号设置 → 复制「个人 API 密钥（X-User-Token）」粘贴到下方即可拉取完整成绩。
             </div>
 
             <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
@@ -123,7 +141,11 @@ export function AuthModal({
               <input
                 type="password"
                 className="input mono"
-                placeholder={savedConfig.hasPersonalToken ? '已保存本地密钥（留空将直接使用已保存密钥）' : '粘贴你的 X-User-Token...'}
+                placeholder={
+                  savedConfig.hasPersonalToken
+                    ? '已保存本地密钥（留空将直接使用已保存密钥）'
+                    : '粘贴你的 X-User-Token...'
+                }
                 value={personalToken}
                 onChange={(e) => setPersonalToken(e.target.value)}
               />
@@ -153,7 +175,16 @@ export function AuthModal({
           </form>
         ) : (
           <form onSubmit={handleDevSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ fontSize: 12, color: 'var(--text-secondary)', background: 'rgba(176,91,255,0.08)', border: '1px solid rgba(176,91,255,0.25)', borderRadius: 8, padding: '10px 12px' }}>
+            <div
+              style={{
+                fontSize: 12.5,
+                color: 'var(--text-secondary)',
+                background: 'var(--accent-violet-bg)',
+                border: '1px solid var(--accent-violet-border)',
+                borderRadius: 8,
+                padding: '10px 12px',
+              }}
+            >
               适用于已申请落雪开发者密钥的场景，输入目标玩家的好友码或 QQ 号即可查询（需对方在落雪隐私设置允许第三方查分）。
             </div>
 
@@ -162,7 +193,9 @@ export function AuthModal({
               <input
                 type="password"
                 className="input mono"
-                placeholder={savedConfig.hasDevToken ? '已保存开发者密钥（留空直接使用）' : '粘贴你的 Developer Token...'}
+                placeholder={
+                  savedConfig.hasDevToken ? '已保存开发者密钥（留空直接使用）' : '粘贴你的 Developer Token...'
+                }
                 value={devToken}
                 onChange={(e) => setDevToken(e.target.value)}
               />

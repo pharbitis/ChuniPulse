@@ -25,10 +25,10 @@ function makeDiagChart(opts: {
   const holdR = Math.max(0.05, 1 - tapR - slideR - airR - flickR);
 
   const quantTags = [];
-  if (tapR >= 0.56) quantTags.push({ id: 'q-tap', label: '偏键盘 / 高TAP', source: 'quant' as const });
-  if (slideR >= 0.24) quantTags.push({ id: 'q-slide', label: '大划 / 高SLIDE', source: 'quant' as const });
-  if (airR >= 0.18) quantTags.push({ id: 'q-air', label: '抬手 / 高AIR', source: 'quant' as const });
-  if ((opts.bpm ?? 175) >= 200) quantTags.push({ id: 'q-high-bpm', label: '高速BPM', source: 'quant' as const });
+  if (tapR >= 0.56) quantTags.push({ id: 'q-tap', label: '偏键盘', source: 'quant' as const });
+  if (slideR >= 0.24) quantTags.push({ id: 'q-slide', label: '多滑条', source: 'quant' as const });
+  if (airR >= 0.18) quantTags.push({ id: 'q-air', label: '多抬手', source: 'quant' as const });
+  if ((opts.bpm ?? 175) >= 200) quantTags.push({ id: 'q-high-bpm', label: '高速曲', source: 'quant' as const });
 
   const wikiTags = opts.wikiTag
     ? [{ title: `Song ${opts.id}`, level: '14', difficulty: 'MAS' as const, rawCategory: opts.wikiTag, zhTag: opts.wikiTag, groupId: 'tap-slide' as const }]
@@ -144,7 +144,7 @@ describe('De-confounded Personal Skill Diagnosis Engine', () => {
     expect(diag.tagPerformance.find((t) => t.tag === 'Tap-Slide大划')?.verdict).toBe('weakness');
     expect(diag.prescriptions.length).toBeGreaterThanOrEqual(2);
     // Weakness prescription should include graduated practice charts
-    const slideRx = diag.prescriptions.find((p) => p.title.includes('滑键') || p.title.includes('大划') || p.title.includes('SLIDE'));
+    const slideRx = diag.prescriptions.find((p) => p.title.includes('滑条') || p.title.includes('点划') || p.title.includes('SLIDE'));
     expect(slideRx).toBeDefined();
     expect(slideRx!.practiceCharts.length).toBeGreaterThan(0);
   });

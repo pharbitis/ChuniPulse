@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { AlertCircle, CheckCircle2, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertCircle, CheckCircle2, Sparkles, X } from 'lucide-react';
 import { AuthModal } from './components/AuthModal';
 import { BestsView } from './components/BestsView';
 import { ChartDetailDrawer } from './components/ChartDetailDrawer';
 import { DiagnosisView } from './components/DiagnosisView';
 import { HistoryDataView } from './components/HistoryDataView';
 import { RecommendView } from './components/RecommendView';
-import { TelemetryHeader } from './components/TelemetryHeader';
+import { PlayerSummaryStrip, TelemetryHeader } from './components/TelemetryHeader';
 import { useChuniApp, type ActiveTab } from './hooks/useChuniApp';
 
 export function App() {
@@ -14,6 +14,24 @@ export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('recommend');
   const [authOpen, setAuthOpen] = useState(false);
   const [selectedChartKey, setSelectedChartKey] = useState<string | null>(null);
+  const [demoBannerDismissed, setDemoBannerDismissed] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const saved = window.localStorage.getItem('chunipulse-theme');
+      return saved === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem('chunipulse-theme', theme);
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [theme]);
 
   const selectedChart = selectedChartKey ? (app.chartMap.get(selectedChartKey) ?? null) : null;
   const selectedScore = selectedChartKey ? (app.scoreMap.get(selectedChartKey) ?? null) : null;
@@ -22,18 +40,18 @@ export function App() {
     return (
       <div
         className="app-shell"
-        style={{ alignItems: 'center', justifyContent: 'center', gap: 14, padding: 32 }}
+        style={{ alignItems: 'center', justifyContent: 'center', gap: 12, padding: 32 }}
       >
-        <div className="brand-bars" style={{ height: 34 }}>
+        <div className="brand-bars" style={{ height: 28 }}>
           <span />
           <span />
           <span />
         </div>
-        <div className="display" style={{ fontSize: 22, fontWeight: 800, letterSpacing: '0.1em' }}>
-          CHUNI<span style={{ color: 'var(--chuni-gold)' }}>//</span>PULSE
+        <div className="brand-name" style={{ fontSize: 20 }}>
+          ChuniPulse
         </div>
         <div style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
-          正在装载落雪曲库、chunirec 日服统计与 WIKIWIKI 倾向数据库...
+          正在加载落雪曲库、日服统计与谱面配置标签...
         </div>
       </div>
     );
@@ -42,9 +60,9 @@ export function App() {
   if (app.error) {
     return (
       <div className="app-shell" style={{ alignItems: 'center', justifyContent: 'center', padding: 32 }}>
-        <div className="deck-panel" style={{ maxWidth: 480, textAlign: 'center' }}>
-          <AlertCircle size={32} style={{ color: 'var(--chuni-crimson)', marginBottom: 10 }} />
-          <h2 style={{ margin: '0 0 8px' }}>本地数据服务连接失败</h2>
+        <div className="deck-panel" style={{ maxWidth: 460, textAlign: 'center' }}>
+          <AlertCircle size={30} style={{ color: 'var(--accent-crimson)', marginBottom: 10 }} />
+          <h2 style={{ margin: '0 0 8px', fontSize: 17 }}>本地数据服务连接失败</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>{app.error}</p>
           <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
             重新连接
@@ -58,37 +76,54 @@ export function App() {
     <div className="app-shell">
       <TelemetryHeader
         profile={app.profile}
-        bests={app.bests}
         activeTab={activeTab}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         onChangeTab={setActiveTab}
         onOpenAuth={() => setAuthOpen(true)}
       />
 
       <main className="main-content">
+        <PlayerSummaryStrip bests={app.bests} />
+
         {/* Demo Mode Banner */}
-        {app.profile?.source === 'demo' && (
-          <div className="alert-banner info" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: '1 1 320px' }}>
-              <Sparkles size={15} style={{ color: 'var(--chuni-gold)', flexShrink: 0 }} />
+        {app.profile?.source === 'demo' && !demoBannerDismissed && (
+          <div className="alert-banner info" style={{ flexWrap: 'wrap' }}>
+            <div className="alert-banner-body">
+              <Sparkles size={14} style={{ color: 'var(--chuni-gold)', flexShrink: 0 }} />
               <span>
-                当前为 <strong>演示模式</strong>（基于真实国服 1,484 曲库 + 3,315 条日服 chunirec 数据生成的拟真样本）。随时接入落雪查分器即可分析你的真实成绩！
+                当前为 <strong>演示模式</strong>（基于 1,484 首真实国服曲库与 3,315 条日服统计生成），随时接入落雪账号分析你的真实成绩。
               </span>
             </div>
-            <button
-              type="button"
-              className="btn btn-primary"
-              style={{ padding: '5px 12px', fontSize: 12, flexShrink: 0 }}
-              onClick={() => setAuthOpen(true)}
-            >
-              接入我的落雪账号
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                style={{ padding: '4px 11px', fontSize: 12 }}
+                onClick={() => setAuthOpen(true)}
+              >
+                接入落雪账号
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                style={{ padding: 4, border: 'none' }}
+                onClick={() => setDemoBannerDismissed(true)}
+                aria-label="收起演示提示"
+                title="收起提示"
+              >
+                <X size={14} />
+              </button>
+            </div>
           </div>
         )}
 
         {app.warnings.map((w, idx) => (
           <div key={idx} className="alert-banner warn">
-            <AlertCircle size={15} />
-            <span>{w}</span>
+            <div className="alert-banner-body">
+              <AlertCircle size={15} style={{ color: 'var(--accent-amber)', flexShrink: 0 }} />
+              <span>{w}</span>
+            </div>
           </div>
         ))}
 
@@ -136,26 +171,9 @@ export function App() {
         )}
       </main>
 
-      {/* Toast Notification */}
       {app.toast && (
-        <div
-          style={{
-            position: 'fixed',
-            bottom: 22,
-            right: 22,
-            zIndex: 80,
-            background: 'rgba(13, 18, 32, 0.96)',
-            border: '1px solid var(--chuni-emerald)',
-            borderRadius: 10,
-            padding: '10px 16px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            boxShadow: '0 12px 32px rgba(0,0,0,0.55)',
-            fontSize: 13,
-          }}
-        >
-          <CheckCircle2 size={16} style={{ color: 'var(--chuni-emerald)' }} />
+        <div className="toast-pill">
+          <CheckCircle2 size={15} style={{ color: 'var(--accent-emerald)' }} />
           <span>{app.toast}</span>
         </div>
       )}
@@ -180,4 +198,5 @@ export function App() {
     </div>
   );
 }
+
 export default App;

@@ -22,49 +22,49 @@ import type {
 const BAYESIAN_PRIOR_WEIGHT = 80;
 
 export const TENDENCY_GROUPS: Record<TendencyGroupId, { label: string; color: string }> = {
-  keyboard: { label: '键盘指押', color: '#facc15' },
-  'tap-slide': { label: '大划 / 滑键', color: '#22d3ee' },
-  stamina: { label: '体力物量', color: '#fb923c' },
-  'trill-stair': { label: '交互 / 楼梯', color: '#a855f7' },
-  jack: { label: '纵连 / 爆发', color: '#f43f5e' },
-  'reading-tech': { label: '读谱 / 防蹭 / 技巧', color: '#34d399' },
-  'rhythm-soflan': { label: '节奏 / 变速', color: '#60a5fa' },
-  'flick-scratch': { label: '划键 / 擦键', color: '#f472b6' },
+  keyboard: { label: '键盘指押', color: '#ca8a04' },
+  'tap-slide': { label: '点划与滑条', color: '#0284c7' },
+  stamina: { label: '体力物量', color: '#ea580c' },
+  'trill-stair': { label: '交互与楼梯', color: '#7c3aed' },
+  jack: { label: '纵连爆发', color: '#dc2626' },
+  'reading-tech': { label: '读谱与技巧', color: '#059669' },
+  'rhythm-soflan': { label: '节奏与变速', color: '#2563eb' },
+  'flick-scratch': { label: '划键与擦键', color: '#db2777' },
 };
 
 const WIKI_CATEGORY_MAP: Record<string, { zhTag: string; groupId: TendencyGroupId }> = {
   片手3鍵: { zhTag: '单手3键', groupId: 'keyboard' },
   '4鍵': { zhTag: '4键指押', groupId: 'keyboard' },
   '5鍵': { zhTag: '5键多指', groupId: 'keyboard' },
-  AIR読み替え: { zhTag: 'AIR换手/读替', groupId: 'reading-tech' },
-  認識難: { zhTag: '认识难', groupId: 'reading-tech' },
-  巻き込み回避: { zhTag: '防蹭技巧', groupId: 'reading-tech' },
-  タプスラ: { zhTag: 'Tap-Slide大划', groupId: 'tap-slide' },
-  敷譜面: { zhTag: '敷谱/铺面', groupId: 'reading-tech' },
+  AIR読み替え: { zhTag: '抬手拆解', groupId: 'reading-tech' },
+  認識難: { zhTag: '读谱难', groupId: 'reading-tech' },
+  巻き込み回避: { zhTag: '防蹭', groupId: 'reading-tech' },
+  タプスラ: { zhTag: '点划大滑', groupId: 'tap-slide' },
+  敷譜面: { zhTag: '长条铺底', groupId: 'reading-tech' },
   '縦連(交互)': { zhTag: '交互纵连', groupId: 'jack' },
-  '縦連(腕押し)': { zhTag: '腕押纵连', groupId: 'jack' },
-  全押し: { zhTag: '全押技巧', groupId: 'reading-tech' },
-  フリック: { zhTag: 'Flick划键', groupId: 'flick-scratch' },
-  混フレ: { zhTag: '混拍/分脑', groupId: 'rhythm-soflan' },
-  物量: { zhTag: '物量体力', groupId: 'stamina' },
-  小粒: { zhTag: '小粒精准', groupId: 'keyboard' },
+  '縦連(腕押し)': { zhTag: '硬抗纵连', groupId: 'jack' },
+  全押し: { zhTag: '全押处理', groupId: 'reading-tech' },
+  フリック: { zhTag: '划键', groupId: 'flick-scratch' },
+  混フレ: { zhTag: '分脑混拍', groupId: 'rhythm-soflan' },
+  物量: { zhTag: '体力物量', groupId: 'stamina' },
+  小粒: { zhTag: '小键精准', groupId: 'keyboard' },
   ソフラン: { zhTag: '变速', groupId: 'rhythm-soflan' },
-  トリル: { zhTag: '基础交互', groupId: 'trill-stair' },
+  トリル: { zhTag: '交互', groupId: 'trill-stair' },
   片手トリル: { zhTag: '单手交互', groupId: 'trill-stair' },
   両手トリル: { zhTag: '双手交互', groupId: 'trill-stair' },
   ホールドトリル: { zhTag: '长条交互', groupId: 'trill-stair' },
-  'ホールド＆スライド': { zhTag: '长条与蛇', groupId: 'tap-slide' },
+  'ホールド＆スライド': { zhTag: '长条滑条', groupId: 'tap-slide' },
   階段: { zhTag: '楼梯', groupId: 'trill-stair' },
   リズム難: { zhTag: '节奏难', groupId: 'rhythm-soflan' },
-  インペリ配置: { zhTag: 'Imperishable配置', groupId: 'reading-tech' },
-  布配置: { zhTag: '布配置/交错滑键', groupId: 'tap-slide' },
-  盆踊り: { zhTag: '盆踊り抬手', groupId: 'stamina' },
-  ハネリズム: { zhTag: '摇摆节奏', groupId: 'rhythm-soflan' },
-  微ズレ: { zhTag: '微错位', groupId: 'rhythm-soflan' },
-  交差: { zhTag: '跨手/交差', groupId: 'reading-tech' },
-  拘束: { zhTag: '拘束配置', groupId: 'keyboard' },
+  インペリ配置: { zhTag: '抬手乱打', groupId: 'reading-tech' },
+  布配置: { zhTag: '挥臂甩手', groupId: 'stamina' },
+  盆踊り: { zhTag: '交替大抬手', groupId: 'stamina' },
+  ハネリズム: { zhTag: '摇摆拍', groupId: 'rhythm-soflan' },
+  微ズレ: { zhTag: '微错拍', groupId: 'rhythm-soflan' },
+  交差: { zhTag: '交叉出张', groupId: 'reading-tech' },
+  拘束: { zhTag: '长按拘束', groupId: 'keyboard' },
   分割: { zhTag: '分割小键', groupId: 'keyboard' },
-  擦り: { zhTag: '擦键技巧', groupId: 'flick-scratch' },
+  擦り: { zhTag: '擦键', groupId: 'flick-scratch' },
 };
 
 export function mapWikiCategoryToZh(rawCategory: string): { zhTag: string; groupId: TendencyGroupId } {
@@ -139,7 +139,11 @@ export function enrichCatalog(
       const chartKey = `${song.id}:${diff.difficulty}`;
       const releaseDate = diff.release_date ?? song.release_date ?? null;
       const chunirec = matchChunirecStat(song.title, diffCode, chunirecIndex);
-      const wikiTags = matchWikiTagsForChart(song.title, diffCode, diff.level, wikiIndex);
+      const rawWikiTags = matchWikiTagsForChart(song.title, diffCode, diff.level, wikiIndex);
+      const wikiTags = rawWikiTags.map((w) => {
+        const mapped = mapWikiCategoryToZh(w.rawCategory);
+        return { ...w, zhTag: mapped.zhTag, groupId: mapped.groupId };
+      });
       const customTags = customTagsMap[chartKey] ?? [];
 
       charts.push({
@@ -332,7 +336,7 @@ export function enrichCatalog(
       if (tapP >= 75 && ch.noteRatios.tapRatio >= 0.42) {
         qTags.push({
           id: 'q-tap',
-          label: '偏键盘 / 高TAP',
+          label: '偏键盘',
           source: 'quant',
           groupId: 'keyboard',
           detail: `TAP 占比 ${(ch.noteRatios.tapRatio * 100).toFixed(1)}%（同级前 ${100 - tapP}%）`,
@@ -341,7 +345,7 @@ export function enrichCatalog(
       if (slideP >= 75 && ch.noteRatios.slideRatio >= 0.16) {
         qTags.push({
           id: 'q-slide',
-          label: '大划 / 高SLIDE',
+          label: '多滑条',
           source: 'quant',
           groupId: 'tap-slide',
           detail: `SLIDE 占比 ${(ch.noteRatios.slideRatio * 100).toFixed(1)}%（同级前 ${100 - slideP}%）`,
@@ -350,7 +354,7 @@ export function enrichCatalog(
       if (airP >= 75 && ch.noteRatios.airRatio >= 0.13) {
         qTags.push({
           id: 'q-air',
-          label: '抬手 / 高AIR',
+          label: '多抬手',
           source: 'quant',
           groupId: 'stamina',
           detail: `AIR 占比 ${(ch.noteRatios.airRatio * 100).toFixed(1)}%（同级前 ${100 - airP}%）`,
@@ -359,7 +363,7 @@ export function enrichCatalog(
       if (flickP >= 75 && ch.noteRatios.flickRatio >= 0.08) {
         qTags.push({
           id: 'q-flick',
-          label: '划键 / 高FLICK',
+          label: '多划键',
           source: 'quant',
           groupId: 'flick-scratch',
           detail: `FLICK 占比 ${(ch.noteRatios.flickRatio * 100).toFixed(1)}%（同级前 ${100 - flickP}%）`,
@@ -368,7 +372,7 @@ export function enrichCatalog(
       if (totalP >= 80 && ch.notes.total >= 1600) {
         qTags.push({
           id: 'q-stamina',
-          label: '大物量体力',
+          label: '大物量',
           source: 'quant',
           groupId: 'stamina',
           detail: `总物量 ${ch.notes.total}（同级前 ${100 - totalP}%）`,
@@ -379,7 +383,7 @@ export function enrichCatalog(
     if (ch.bpm >= 200) {
       qTags.push({
         id: 'q-high-bpm',
-        label: '高速BPM',
+        label: '高速曲',
         source: 'quant',
         groupId: 'stamina',
         detail: `BPM ${ch.bpm}`,
@@ -390,7 +394,7 @@ export function enrichCatalog(
       if (ch.ease.sssRate >= 0.25 && ch.ease.ajToSssRatio < 0.28) {
         qTags.push({
           id: 'q-trap-miss',
-          label: '易断连 / 防蹭注意',
+          label: '易断连',
           source: 'quant',
           groupId: 'reading-tech',
           detail: `日服 AJ/SSS 比仅 ${(ch.ease.ajToSssRatio * 100).toFixed(0)}%，局部易断连或出蹭`,
@@ -399,10 +403,10 @@ export function enrichCatalog(
       if (ch.ease.ssRate >= 0.5 && ch.ease.sssToSsRatio < 0.34) {
         qTags.push({
           id: 'q-precision-cliff',
-          label: '准度断崖 / 爆发难',
+          label: '准度难',
           source: 'quant',
           groupId: 'rhythm-soflan',
-          detail: `SS→SSS 转化率仅 ${(ch.ease.sssToSsRatio * 100).toFixed(0)}%，后段或准度考验突出`,
+          detail: `SS→SSS 转化率仅 ${(ch.ease.sssToSsRatio * 100).toFixed(0)}%，准度或后段考验突出`,
         });
       }
     }

@@ -84,39 +84,20 @@ function buildReasons(item: {
   const reasons: string[] = [];
 
   if (item.pool === 'n20' && item.unfilledPoolSlots > 0) {
-    reasons.push(`新曲 N20 尚有 ${item.unfilledPoolSlots} 个空位，填入立涨`);
+    reasons.push(`N20 尚有 ${item.unfilledPoolSlots} 个空位，填入即可直接涨分`);
   }
 
-  if (item.estimatedTotalStepGain >= 0.01) {
-    reasons.push(`达 ${item.targetRank} 预计总分直接 +${item.estimatedTotalStepGain.toFixed(2)}`);
-  } else if (item.netSingleGain > 0) {
-    reasons.push(`单曲净增 +${item.netSingleGain.toFixed(2)}（进 ${item.pool.toUpperCase()}）`);
-  }
-
-  if (item.inHighSlopeZone && item.currentScore !== null) {
-    reasons.push(`处 SS+→SSS 双倍斜率黄金区，仅差 ${item.scoreNeeded.toLocaleString()} 分`);
-  } else if (item.currentScore !== null && item.scoreNeeded <= 3500 && item.scoreNeeded > 0) {
-    reasons.push(`距离 ${item.targetRank} 仅差 ${item.scoreNeeded.toLocaleString()} 分`);
-  }
-
-  if (item.easePercentile !== null && item.chart.ease) {
-    const rate = item.chart.ease.smoothedRates[item.targetRank];
-    if (item.easePercentile >= 80) {
-      reasons.push(`同定数 Top ${100 - item.easePercentile}% 水曲（日服 ${item.targetRank} 率 ${(rate * 100).toFixed(1)}%）`);
-    } else if (item.easePercentile >= 60) {
-      reasons.push(`同定数偏水（${item.targetRank} 率 ${(rate * 100).toFixed(1)}%）`);
-    } else if (item.easePercentile < 20) {
-      reasons.push(`⚠ 日服同定数偏难/诈称（仅后 ${item.easePercentile}%）`);
-    }
+  if (item.easePercentile !== null && item.easePercentile < 20) {
+    reasons.push(`日服同定数偏难（达成率后 ${Math.max(1, item.easePercentile)}%），冲分需谨慎`);
   }
 
   if (item.affinityScore >= 0.25) {
-    reasons.push('契合你的优势谱面特征');
+    reasons.push('谱面特征契合你的优势项，更容易稳定发挥');
   } else if (item.affinityScore <= -0.25) {
-    reasons.push('命中你的薄弱谱面特征（适合专项补短）');
+    reasons.push('命中你的薄弱配置，适合顺带补短练图');
   }
 
-  return reasons.slice(0, 3);
+  return reasons.slice(0, 1);
 }
 
 /**

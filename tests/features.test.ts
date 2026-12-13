@@ -5,9 +5,9 @@ import type { ChunirecChartStat, LxnsCatalog, WikiTagEntry } from '../shared/typ
 describe('Dual-Layer Chart Features & Bayesian Ease Engine', () => {
   it('maps Japanese WIKIWIKI tendency categories to Chinese labels and groups', () => {
     expect(mapWikiCategoryToZh('4鍵')).toEqual({ zhTag: '4键指押', groupId: 'keyboard' });
-    expect(mapWikiCategoryToZh('タプスラ')).toEqual({ zhTag: 'Tap-Slide大划', groupId: 'tap-slide' });
-    expect(mapWikiCategoryToZh('物量')).toEqual({ zhTag: '物量体力', groupId: 'stamina' });
-    expect(mapWikiCategoryToZh('巻き込み回避')).toEqual({ zhTag: '防蹭技巧', groupId: 'reading-tech' });
+    expect(mapWikiCategoryToZh('タプスラ')).toEqual({ zhTag: '点划大滑', groupId: 'tap-slide' });
+    expect(mapWikiCategoryToZh('物量')).toEqual({ zhTag: '体力物量', groupId: 'stamina' });
+    expect(mapWikiCategoryToZh('巻き込み回避')).toEqual({ zhTag: '防蹭', groupId: 'reading-tech' });
     expect(mapWikiCategoryToZh('ソフラン')).toEqual({ zhTag: '变速', groupId: 'rhythm-soflan' });
   });
 
@@ -37,7 +37,7 @@ describe('Dual-Layer Chart Features & Bayesian Ease Engine', () => {
     ];
 
     const wikiTags: WikiTagEntry[] = [
-      { title: 'Hard Trap Song', level: '14', difficulty: 'MAS', rawCategory: '物量', zhTag: '物量体力', groupId: 'stamina', comment: '高速体力曲' },
+      { title: 'Hard Trap Song', level: '14', difficulty: 'MAS', rawCategory: '物量', zhTag: '体力物量', groupId: 'stamina', comment: '高速体力曲' },
     ];
 
     const customTags = { '1:3': ['个人顺手'] };
@@ -60,7 +60,7 @@ describe('Dual-Layer Chart Features & Bayesian Ease Engine', () => {
     expect(farm.quantTags.some((t) => t.id === 'q-tap')).toBe(true);
     expect(trap.quantTags.some((t) => t.id === 'q-high-bpm')).toBe(true);
     expect(trap.quantTags.some((t) => t.id === 'q-stamina')).toBe(true);
-    expect(trap.allTags.some((t) => t.source === 'wiki' && t.label === '物量体力')).toBe(true);
+    expect(trap.allTags.some((t) => t.source === 'wiki' && t.label === '体力物量')).toBe(true);
   });
 });
 
