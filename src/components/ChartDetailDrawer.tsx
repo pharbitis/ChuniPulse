@@ -359,12 +359,6 @@ export function ChartDetailDrawer({
                         <th style={{ textAlign: 'left', padding: '4px 6px' }}>目标评级</th>
                         <th style={{ textAlign: 'right', padding: '4px 6px' }}>最多 ATTACK</th>
                         <th style={{ textAlign: 'right', padding: '4px 6px' }}>最多 MISS</th>
-                        <th
-                          style={{ textAlign: 'right', padding: '4px 6px' }}
-                          title="0 ATTACK / 0 MISS（AJ）时保住该评级最多允许的红J数"
-                        >
-                          AJ 容许红J
-                        </th>
                       </tr>
                     </thead>
                     <tbody className="num">
@@ -387,9 +381,6 @@ export function ChartDetailDrawer({
                           </td>
                           <td style={{ textAlign: 'right', padding: '5px 6px', fontWeight: 700, color: 'var(--accent-crimson)' }}>
                             ≤ {row.budget!.maxMiss} 个
-                          </td>
-                          <td style={{ textAlign: 'right', padding: '5px 6px', color: 'var(--text-secondary)' }}>
-                            ≤ {row.budget!.maxRedJusticeOnly} 个
                           </td>
                         </tr>
                       ))}

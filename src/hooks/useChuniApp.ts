@@ -64,10 +64,47 @@ export function useChuniApp() {
         setSavedConfig(res.savedConfig);
         const initVer = res.savedConfig.currentVersion || 24000;
         setCurrentVersion(initVer);
-        setWarnings(res.warnings ?? []);
+        const initWarnings = [...(res.warnings ?? [])];
 
-        // Pre-populate Demo Mode synchronously before clearing loading so rating & targetRank never flash 0
-        if (res.catalog) {
+        // Auto-login if a saved local LXNS token exists; gracefully fall back to Demo Mode on error
+        let loggedIn = false;
+        if (res.savedConfig.hasPersonalToken) {
+          try {
+            const data = await apiClient.fetchPersonalPlayer('', false);
+            if (!active) return;
+            setProfile(data.profile);
+            setScores(data.scores);
+            loggedIn = true;
+            showToast(`已自动登录：${data.profile.name}（${data.scores.length} 条成绩）`);
+          } catch (autoErr) {
+            initWarnings.push(
+              `自动登录本地个人密钥失败（${autoErr instanceof Error ? autoErr.message : String(autoErr)}），已暂切演示模式`
+            );
+          }
+        } else if (res.savedConfig.hasDevToken && (res.savedConfig.friendCode || res.savedConfig.qq)) {
+          try {
+            const data = await apiClient.fetchDevPlayer({
+              devToken: '',
+              friendCode: res.savedConfig.friendCode || undefined,
+              qq: res.savedConfig.qq || undefined,
+              remember: false,
+            });
+            if (!active) return;
+            setProfile(data.profile);
+            setScores(data.scores);
+            loggedIn = true;
+            showToast(`已自动加载：${data.profile.name}（${data.scores.length} 条成绩）`);
+          } catch (autoErr) {
+            initWarnings.push(
+              `自动查询本地保存的账号失败（${autoErr instanceof Error ? autoErr.message : String(autoErr)}），已暂切演示模式`
+            );
+          }
+        }
+
+        setWarnings(initWarnings);
+
+        // Pre-populate Demo Mode synchronously before clearing loading when not auto-logged-in
+        if (!loggedIn && res.catalog) {
           const initEnriched = enrichCatalog(
             res.catalog,
             res.chunirec?.stats ?? [],
@@ -105,15 +142,15 @@ export function useChuniApp() {
     );
   }, [catalog, chunirec, wikiwiki, customTags, currentVersion]);
 
-  // Auto-load Demo Mode initially once catalog is ready and no real profile is loaded yet
+  // Auto-load Demo Mode fallback only after loading finishes if still no profile
   useEffect(() => {
-    if (!profile && enriched.charts.length > 0) {
+    if (!loading && !profile && enriched.charts.length > 0) {
       const demo = generateDemoPlayer(enriched.charts);
       setProfile(demo.profile);
       setScores(demo.scores);
       setDemoHistory(demo.demoHistory);
     }
-  }, [enriched.charts, profile]);
+  }, [loading, enriched.charts, profile]);
 
   const bests = useMemo(
     () => computeBestsBreakdown(scores, enriched.chartMap, currentVersion),
