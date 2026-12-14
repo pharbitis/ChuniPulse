@@ -285,7 +285,13 @@ export function ChartDetailDrawer({
                 ))}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: redJRatio > 0 ? 'repeat(3, 1fr)' : 'repeat(2, 1fr)',
+                  gap: 8,
+                }}
+              >
                 <div
                   style={{
                     background: 'var(--accent-emerald-bg)',
@@ -322,27 +328,27 @@ export function ChartDetailDrawer({
                   </div>
                 </div>
 
-                <div
-                  style={{
-                    background: 'var(--accent-amber-bg)',
-                    border: '1px solid var(--accent-amber-border)',
-                    borderRadius: 8,
-                    padding: '8px 10px',
-                  }}
-                >
-                  <div style={{ fontSize: 11, color: 'var(--accent-amber)', fontWeight: 600 }}>
-                    {redJRatio > 0 ? '预留红J (JUSTICE)' : '纯红J上限 (AJ)'}
+                {redJRatio > 0 && (
+                  <div
+                    style={{
+                      background: 'var(--accent-amber-bg)',
+                      border: '1px solid var(--accent-amber-border)',
+                      borderRadius: 8,
+                      padding: '8px 10px',
+                    }}
+                  >
+                    <div style={{ fontSize: 11, color: 'var(--accent-amber)', fontWeight: 600 }}>
+                      已预留红J ({Math.round(redJRatio * 100)}%)
+                    </div>
+                    <div className="num" style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-primary)', marginTop: 1 }}>
+                      {tolerance.assumedRedJusticeCount}{' '}
+                      <small style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-secondary)' }}>个</small>
+                    </div>
+                    <div className="num" style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
+                      约扣 −{Math.round(tolerance.assumedRedJusticeLoss)} 分
+                    </div>
                   </div>
-                  <div className="num" style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-primary)', marginTop: 1 }}>
-                    {redJRatio > 0 ? tolerance.assumedRedJusticeCount : tolerance.maxRedJusticeOnly}{' '}
-                    <small style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-secondary)' }}>个</small>
-                  </div>
-                  <div className="num" style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
-                    {redJRatio > 0
-                      ? `约扣 −${Math.round(tolerance.assumedRedJusticeLoss)} 分`
-                      : `单次 −${tolerance.pointsPerRedJustice.toFixed(1)} 分`}
-                  </div>
-                </div>
+                )}
               </div>
 
               {rankTolerances.length > 0 && (
@@ -353,7 +359,12 @@ export function ChartDetailDrawer({
                         <th style={{ textAlign: 'left', padding: '4px 6px' }}>目标评级</th>
                         <th style={{ textAlign: 'right', padding: '4px 6px' }}>最多 ATTACK</th>
                         <th style={{ textAlign: 'right', padding: '4px 6px' }}>最多 MISS</th>
-                        <th style={{ textAlign: 'right', padding: '4px 6px' }}>纯红J (AJ)</th>
+                        <th
+                          style={{ textAlign: 'right', padding: '4px 6px' }}
+                          title="0 ATTACK / 0 MISS（AJ）时保住该评级最多允许的红J数"
+                        >
+                          AJ 容许红J
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="num">
