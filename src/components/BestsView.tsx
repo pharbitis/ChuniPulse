@@ -11,30 +11,27 @@ interface BestsViewProps {
 
 export function BestsView({ bests, onSelectChart }: BestsViewProps) {
   const [poolFilter, setPoolFilter] = useState<'all' | 'b30' | 'n20'>('all');
-  const [sortBy, setSortBy] = useState<'rating' | 'floor' | 'near-sss' | 'constant'>('rating');
-  const [onlyNearSss, setOnlyNearSss] = useState(false);
+  const [sortBy, setSortBy] = useState<'rating' | 'floor' | 'score' | 'constant'>('rating');
+  const [onlyBelowSss, setOnlyBelowSss] = useState(false);
 
-  const nearSssCount = useMemo(
-    () => [...bests.b30, ...bests.n20].filter((x) => x.inHighSlopeZone).length,
+  const belowSssCount = useMemo(
+    () => [...bests.b30, ...bests.n20].filter((x) => x.score < 1007500).length,
     [bests]
   );
 
   const sortEntries = (list: BestSlotEntry[]) => {
-    const arr = onlyNearSss ? list.filter((x) => x.inHighSlopeZone) : [...list];
+    const arr = onlyBelowSss ? list.filter((x) => x.score < 1007500) : [...list];
     arr.sort((a, b) => {
       if (sortBy === 'floor') return a.singleRating - b.singleRating;
-      if (sortBy === 'near-sss') {
-        if (a.inHighSlopeZone !== b.inHighSlopeZone) return a.inHighSlopeZone ? -1 : 1;
-        return (1007500 - a.score) - (1007500 - b.score);
-      }
+      if (sortBy === 'score') return b.score - a.score;
       if (sortBy === 'constant') return b.constant - a.constant;
       return b.singleRating - a.singleRating;
     });
     return arr;
   };
 
-  const b30Display = useMemo(() => sortEntries(bests.b30), [bests.b30, sortBy, onlyNearSss]);
-  const n20Display = useMemo(() => sortEntries(bests.n20), [bests.n20, sortBy, onlyNearSss]);
+  const b30Display = useMemo(() => sortEntries(bests.b30), [bests.b30, sortBy, onlyBelowSss]);
+  const n20Display = useMemo(() => sortEntries(bests.n20), [bests.n20, sortBy, onlyBelowSss]);
 
   const renderGrid = (entries: BestSlotEntry[], poolLabel: 'b30' | 'n20') => {
     if (entries.length === 0) {
@@ -50,7 +47,7 @@ export function BestsView({ bests, onSelectChart }: BestsViewProps) {
         {entries.map((entry) => (
           <div
             key={entry.chartKey}
-            className={`best-slot-card ${entry.inHighSlopeZone ? 'near-sss' : entry.isFloorRisk ? 'floor-risk' : ''}`}
+            className={`best-slot-card ${entry.isFloorRisk ? 'floor-risk' : ''}`}
             onClick={() => onSelectChart(entry.chartKey)}
           >
             <JacketThumb src={entry.jacketUrl} title={entry.title} size={52} />
@@ -87,15 +84,11 @@ export function BestsView({ bests, onSelectChart }: BestsViewProps) {
                     {entry.rank}
                   </strong>
                 </span>
-                {entry.inHighSlopeZone ? (
-                  <span className="num" style={{ fontSize: 11, color: 'var(--accent-sky)', fontWeight: 700 }}>
-                    差 {(1007500 - entry.score).toLocaleString()}
-                  </span>
-                ) : entry.isFloorRisk ? (
+                {entry.isFloorRisk && (
                   <span style={{ fontSize: 10.5, color: 'var(--accent-amber)', fontWeight: 600 }}>
                     <ShieldAlert size={10} style={{ verticalAlign: -1 }} /> 地板区
                   </span>
-                ) : null}
+                )}
               </div>
             </div>
           </div>
@@ -135,11 +128,11 @@ export function BestsView({ bests, onSelectChart }: BestsViewProps) {
         </div>
 
         <div className="kpi-card">
-          <div className="kpi-label">待冲 SSS 曲目</div>
+          <div className="kpi-label">未达 SSS 曲目</div>
           <div className="kpi-val" style={{ color: 'var(--accent-emerald)' }}>
-            {nearSssCount} 首
+            {belowSssCount} 首
           </div>
-          <div className="kpi-sub">B50 内已达 SS+、差一步冲上 SSS 的曲目</div>
+          <div className="kpi-sub">B50 内分数低于 1,007,500、仍有补分空间的曲目</div>
         </div>
       </div>
 
@@ -169,28 +162,25 @@ export function BestsView({ bests, onSelectChart }: BestsViewProps) {
           <select
             className="select"
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as 'rating' | 'floor' | 'near-sss' | 'constant')}
+            onChange={(e) => setSortBy(e.target.value as 'rating' | 'floor' | 'score' | 'constant')}
           >
             <option value="rating">按单曲 Rating 高→低</option>
             <option value="floor">按地板风险优先（低→高）</option>
-            <option value="near-sss">按最接近 SSS 优先</option>
+            <option value="score">按分数高→低</option>
             <option value="constant">按谱面定数高→低</option>
           </select>
 
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'var(--text-secondary)', cursor: 'pointer' }}>
             <input
               type="checkbox"
-              checked={onlyNearSss}
-              onChange={(e) => setOnlyNearSss(e.target.checked)}
+              checked={onlyBelowSss}
+              onChange={(e) => setOnlyBelowSss(e.target.checked)}
             />
-            仅看 SS+ 待冲 SSS
+            仅看未达 SSS
           </label>
         </div>
 
         <div style={{ display: 'flex', gap: 14, fontSize: 12, color: 'var(--text-muted)' }}>
-          <span>
-            <strong style={{ color: 'var(--accent-sky)' }}>蓝边</strong> = SS+ 待冲 SSS
-          </span>
           <span>
             <strong style={{ color: 'var(--accent-amber)' }}>橙边</strong> = 易替换地板区
           </span>
