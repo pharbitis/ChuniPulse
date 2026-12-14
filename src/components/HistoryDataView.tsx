@@ -1,17 +1,14 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
   AlertTriangle,
-  Camera,
   Database,
   Download,
   RefreshCw,
-  Trash2,
   TrendingUp,
   Upload,
 } from 'lucide-react';
 import type {
   ChunirecCache,
-  HistorySnapshot,
   LxnsCatalog,
   LxnsRatingTrendPoint,
   WikiTagsCache,
@@ -21,8 +18,6 @@ interface HistoryDataViewProps {
   ratingTrend: LxnsRatingTrendPoint[];
   trendVersion: number;
   profileSource: 'personal' | 'dev' | 'demo';
-  snapshots: HistorySnapshot[];
-  isDemoSnapshots: boolean;
   catalog: LxnsCatalog | null;
   chunirec: ChunirecCache | null;
   wikiwiki: WikiTagsCache | null;
@@ -30,8 +25,6 @@ interface HistoryDataViewProps {
   currentVersion: number;
   syncingKey: string | null;
   onSelectTrendVersion: (v: number) => Promise<void>;
-  onSaveSnapshot: () => Promise<void>;
-  onDeleteSnapshot: (id: string) => Promise<void>;
   onSyncSongs: () => Promise<void>;
   onSyncChunirec: () => Promise<void>;
   onSyncWikiwiki: () => Promise<void>;
@@ -100,7 +93,6 @@ function RatingLineSvg({
     .filter(Boolean)
     .join(' ');
 
-  // Show at most ~7 evenly spaced X ticks so dense LXNS history never overlaps
   const maxTicks = 7;
   const tickStep = Math.max(1, Math.ceil((points.length - 1) / (maxTicks - 1)));
   const showDot = points.length <= 35;
@@ -183,8 +175,6 @@ export function HistoryDataView({
   ratingTrend,
   trendVersion,
   profileSource,
-  snapshots,
-  isDemoSnapshots,
   catalog,
   chunirec,
   wikiwiki,
@@ -192,8 +182,6 @@ export function HistoryDataView({
   currentVersion,
   syncingKey,
   onSelectTrendVersion,
-  onSaveSnapshot,
-  onDeleteSnapshot,
   onSyncSongs,
   onSyncChunirec,
   onSyncWikiwiki,
@@ -201,7 +189,6 @@ export function HistoryDataView({
   onImportCustomTags,
 }: HistoryDataViewProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [historyMode, setHistoryMode] = useState<'lxns' | 'local'>('lxns');
 
   const usesNewBests = ratingTrend.some((p) => p.new_bests_rating !== null && p.new_bests_rating !== undefined);
   const trendSecondaryLabel = usesNewBests ? 'N20 均值' : 'R10 均值';
@@ -212,14 +199,6 @@ export function HistoryDataView({
     total: p.rating,
     b30: p.bests_rating,
     secondary: usesNewBests ? (p.new_bests_rating ?? null) : (p.recents_rating ?? null),
-  }));
-
-  const snapshotLinePoints: LinePoint[] = snapshots.map((s) => ({
-    key: s.id,
-    label: s.capturedAt.slice(0, 10),
-    total: s.totalRating,
-    b30: s.b30Average,
-    secondary: s.n20Average,
   }));
 
   const trendSummary =
@@ -261,27 +240,23 @@ export function HistoryDataView({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {/* Growth Curve (LXNS Official RatingTrend + Local Manual Snapshots) */}
+      {/* LXNS Official Rating Trend */}
       <section className="deck-panel">
         <div className="section-heading" style={{ flexWrap: 'wrap' }}>
           <div>
             <h2>
               <TrendingUp size={16} style={{ color: 'var(--accent-emerald)' }} />
-              个人 Rating 成长追踪
+              个人 Rating 成长趋势（落雪官方记录）
             </h2>
             <p>
-              绿线 = 总 Rating · 金虚线 = B30 均值 · 蓝虚线 ={' '}
-              {historyMode === 'lxns' ? trendSecondaryLabel : 'N20 均值'}
-              {historyMode === 'lxns' && profileSource === 'demo'
-                ? '（演示模式示例趋势；接入落雪账号后自动拉取官方历史趋势）'
-                : historyMode === 'local' && isDemoSnapshots
-                  ? '（演示模式示例快照；点击右侧可保存本地快照）'
-                  : ''}
+              绿线 = 总 Rating · 金虚线 = B30 均值 · 蓝虚线 = {trendSecondaryLabel}
+              {profileSource === 'demo' ? '（演示模式示例趋势；接入落雪账号后自动同步官方历史记录）' : ''}
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            {historyMode === 'lxns' && profileSource !== 'demo' && (
+          {profileSource !== 'demo' && (
+            <div className="filter-group">
+              <span className="filter-label">查看版本</span>
               <select
                 className="select"
                 value={trendVersion}
@@ -303,197 +278,112 @@ export function HistoryDataView({
                   </>
                 )}
               </select>
-            )}
-
-            <div className="seg-group">
-              <button
-                type="button"
-                className={`seg-btn ${historyMode === 'lxns' ? 'active' : ''}`}
-                onClick={() => setHistoryMode('lxns')}
-              >
-                落雪历史趋势 ({ratingTrend.length})
-              </button>
-              <button
-                type="button"
-                className={`seg-btn ${historyMode === 'local' ? 'active' : ''}`}
-                onClick={() => setHistoryMode('local')}
-              >
-                本地快照 ({snapshots.length})
-              </button>
             </div>
-
-            {historyMode === 'local' && (
-              <button type="button" className="btn btn-primary" onClick={onSaveSnapshot}>
-                <Camera size={14} />
-                记录当前快照
-              </button>
-            )}
-          </div>
+          )}
         </div>
 
-        {historyMode === 'lxns' ? (
-          <>
-            {trendSummary && (
+        {trendSummary && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+              gap: 10,
+              marginBottom: 12,
+            }}
+          >
+            <div className="kpi-card" style={{ padding: '10px 14px', background: 'var(--bg-subtle)', boxShadow: 'none' }}>
+              <div className="kpi-label">区间起点 ({trendSummary.first.date})</div>
+              <div className="kpi-val" style={{ fontSize: 20 }}>
+                {trendSummary.first.rating.toFixed(2)}
+              </div>
+            </div>
+            <div className="kpi-card" style={{ padding: '10px 14px', background: 'var(--bg-subtle)', boxShadow: 'none' }}>
+              <div className="kpi-label">最新记录 ({trendSummary.last.date})</div>
+              <div className="kpi-val" style={{ fontSize: 20, color: 'var(--accent-sky)' }}>
+                {trendSummary.last.rating.toFixed(2)}
+              </div>
+            </div>
+            <div className="kpi-card" style={{ padding: '10px 14px', background: 'var(--bg-subtle)', boxShadow: 'none' }}>
+              <div className="kpi-label">区间净变化</div>
               <div
+                className="kpi-val"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-                  gap: 10,
-                  marginBottom: 12,
+                  fontSize: 20,
+                  color: trendSummary.gain >= 0 ? 'var(--accent-emerald)' : 'var(--accent-crimson)',
                 }}
               >
-                <div className="kpi-card" style={{ padding: '10px 14px', background: 'var(--bg-subtle)', boxShadow: 'none' }}>
-                  <div className="kpi-label">区间起点 ({trendSummary.first.date})</div>
-                  <div className="kpi-val" style={{ fontSize: 20 }}>
-                    {trendSummary.first.rating.toFixed(2)}
-                  </div>
-                </div>
-                <div className="kpi-card" style={{ padding: '10px 14px', background: 'var(--bg-subtle)', boxShadow: 'none' }}>
-                  <div className="kpi-label">最新记录 ({trendSummary.last.date})</div>
-                  <div className="kpi-val" style={{ fontSize: 20, color: 'var(--accent-sky)' }}>
-                    {trendSummary.last.rating.toFixed(2)}
-                  </div>
-                </div>
-                <div className="kpi-card" style={{ padding: '10px 14px', background: 'var(--bg-subtle)', boxShadow: 'none' }}>
-                  <div className="kpi-label">区间净变化</div>
-                  <div
-                    className="kpi-val"
-                    style={{
-                      fontSize: 20,
-                      color: trendSummary.gain >= 0 ? 'var(--accent-emerald)' : 'var(--accent-crimson)',
-                    }}
-                  >
-                    {trendSummary.gain >= 0 ? `+${trendSummary.gain.toFixed(2)}` : trendSummary.gain.toFixed(2)}
-                  </div>
-                </div>
-                <div className="kpi-card" style={{ padding: '10px 14px', background: 'var(--bg-subtle)', boxShadow: 'none' }}>
-                  <div className="kpi-label">趋势记录点数</div>
-                  <div className="kpi-val" style={{ fontSize: 20 }}>
-                    {ratingTrend.length} 天
-                  </div>
-                </div>
+                {trendSummary.gain >= 0 ? `+${trendSummary.gain.toFixed(2)}` : trendSummary.gain.toFixed(2)}
               </div>
-            )}
+            </div>
+            <div className="kpi-card" style={{ padding: '10px 14px', background: 'var(--bg-subtle)', boxShadow: 'none' }}>
+              <div className="kpi-label">趋势记录点数</div>
+              <div className="kpi-val" style={{ fontSize: 20 }}>
+                {ratingTrend.length} 天
+              </div>
+            </div>
+          </div>
+        )}
 
-            <RatingLineSvg
-              points={trendLinePoints}
-              secondaryLabel={trendSecondaryLabel}
-              emptyMessage={
-                profileSource === 'dev'
-                  ? '暂无落雪历史趋势数据（可能该好友未开启 allow_third_party_fetch_history 权限，或当前版本暂无历史同步记录）。可切换下方版本基准或改用「本地快照」。'
-                  : '当前版本在落雪查分器暂无足够的历史趋势记录（同步过 2 天以上成绩后会自动显示），也可切换「本地快照」手动存档。'
-              }
-            />
+        <RatingLineSvg
+          points={trendLinePoints}
+          secondaryLabel={trendSecondaryLabel}
+          emptyMessage={
+            profileSource === 'dev'
+              ? '暂无落雪历史趋势数据（可能该好友未开启 allow_third_party_fetch_history 权限，或所选版本暂无历史同步记录）。可尝试切换右上角版本查看往期记录。'
+              : '所选版本在落雪查分器暂无足够的历史趋势记录（同步过 2 天以上成绩后会自动显示），可切换右上角版本查看往期记录。'
+          }
+        />
 
-            {ratingTrend.length > 0 && (
-              <div style={{ overflowX: 'auto', marginTop: 12, maxHeight: 300, overflowY: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
-                  <thead>
-                    <tr style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-subtle)' }}>
-                      <th style={{ textAlign: 'left', padding: '7px 8px' }}>日期</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>总 Rating</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>较上次变化</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>B30 均值</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>{trendSecondaryLabel}</th>
+        {ratingTrend.length > 0 && (
+          <div style={{ overflowX: 'auto', marginTop: 12, maxHeight: 300, overflowY: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
+              <thead>
+                <tr style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-subtle)' }}>
+                  <th style={{ textAlign: 'left', padding: '7px 8px' }}>日期</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>总 Rating</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>较上次变化</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>B30 均值</th>
+                  <th style={{ textAlign: 'right', padding: '7px 8px' }}>{trendSecondaryLabel}</th>
+                </tr>
+              </thead>
+              <tbody className="num">
+                {[...ratingTrend].reverse().map((p, revIdx, revArr) => {
+                  const prev = revArr[revIdx + 1];
+                  const delta = prev ? Number((p.rating - prev.rating).toFixed(2)) : null;
+                  const secVal = usesNewBests ? p.new_bests_rating : p.recents_rating;
+                  return (
+                    <tr key={p.date} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                      <td style={{ padding: '7px 8px', color: 'var(--text-secondary)' }}>{p.date}</td>
+                      <td style={{ textAlign: 'right', padding: '7px 8px', fontWeight: 700, color: 'var(--text-primary)' }}>
+                        {p.rating.toFixed(2)}
+                      </td>
+                      <td
+                        style={{
+                          textAlign: 'right',
+                          padding: '7px 8px',
+                          fontWeight: 600,
+                          color:
+                            delta === null || delta === 0
+                              ? 'var(--text-muted)'
+                              : delta > 0
+                                ? 'var(--accent-emerald)'
+                                : 'var(--accent-crimson)',
+                        }}
+                      >
+                        {delta === null ? '—' : delta > 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2)}
+                      </td>
+                      <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--chuni-gold)', fontWeight: 600 }}>
+                        {p.bests_rating.toFixed(2)}
+                      </td>
+                      <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--accent-sky)', fontWeight: 600 }}>
+                        {secVal !== null && secVal !== undefined ? secVal.toFixed(2) : '—'}
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody className="num">
-                    {[...ratingTrend].reverse().map((p, revIdx, revArr) => {
-                      const prev = revArr[revIdx + 1];
-                      const delta = prev ? Number((p.rating - prev.rating).toFixed(2)) : null;
-                      const secVal = usesNewBests ? p.new_bests_rating : p.recents_rating;
-                      return (
-                        <tr key={p.date} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                          <td style={{ padding: '7px 8px', color: 'var(--text-secondary)' }}>{p.date}</td>
-                          <td style={{ textAlign: 'right', padding: '7px 8px', fontWeight: 700, color: 'var(--text-primary)' }}>
-                            {p.rating.toFixed(2)}
-                          </td>
-                          <td
-                            style={{
-                              textAlign: 'right',
-                              padding: '7px 8px',
-                              fontWeight: 600,
-                              color:
-                                delta === null || delta === 0
-                                  ? 'var(--text-muted)'
-                                  : delta > 0
-                                    ? 'var(--accent-emerald)'
-                                    : 'var(--accent-crimson)',
-                            }}
-                          >
-                            {delta === null ? '—' : delta > 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2)}
-                          </td>
-                          <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--chuni-gold)', fontWeight: 600 }}>
-                            {p.bests_rating.toFixed(2)}
-                          </td>
-                          <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--accent-sky)', fontWeight: 600 }}>
-                            {secVal !== null && secVal !== undefined ? secVal.toFixed(2) : '—'}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </>
-        ) : (
-          <>
-            <RatingLineSvg
-              points={snapshotLinePoints}
-              secondaryLabel="N20 均值"
-              emptyMessage="至少保存 2 条本地快照即可绘制成长折线图（点击右上角「记录当前快照」立即存档）。"
-            />
-
-            {snapshots.length > 0 && (
-              <div style={{ overflowX: 'auto', marginTop: 12 }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
-                  <thead>
-                    <tr style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-subtle)' }}>
-                      <th style={{ textAlign: 'left', padding: '7px 8px' }}>记录时间</th>
-                      <th style={{ textAlign: 'left', padding: '7px 8px' }}>玩家</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>总 Rating</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>B30 均值</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>N20 均值</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>成绩数</th>
-                      <th style={{ textAlign: 'right', padding: '7px 8px' }}>操作</th>
-                    </tr>
-                  </thead>
-                  <tbody className="num">
-                    {[...snapshots].reverse().map((s) => (
-                      <tr key={s.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                        <td style={{ padding: '7px 8px', color: 'var(--text-secondary)' }}>{formatDateTime(s.capturedAt)}</td>
-                        <td style={{ padding: '7px 8px', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{s.playerName}</td>
-                        <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--accent-emerald)', fontWeight: 700 }}>
-                          {s.totalRating.toFixed(2)}
-                        </td>
-                        <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--chuni-gold)', fontWeight: 600 }}>
-                          {s.b30Average.toFixed(2)}
-                        </td>
-                        <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--accent-sky)', fontWeight: 600 }}>
-                          {s.n20Average.toFixed(2)}
-                        </td>
-                        <td style={{ textAlign: 'right', padding: '7px 8px', color: 'var(--text-secondary)' }}>{s.scoreCount}</td>
-                        <td style={{ textAlign: 'right', padding: '7px 8px' }}>
-                          {!s.id.startsWith('demo-') && (
-                            <button
-                              type="button"
-                              className="btn btn-ghost"
-                              style={{ padding: '3px 7px', color: 'var(--accent-crimson)' }}
-                              onClick={() => onDeleteSnapshot(s.id)}
-                              title="删除快照"
-                            >
-                              <Trash2 size={12} />
-                            </button>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 

@@ -155,8 +155,6 @@ export function App() {
             ratingTrend={app.ratingTrend}
             trendVersion={app.trendVersion}
             profileSource={app.profile?.source ?? 'demo'}
-            snapshots={app.snapshots}
-            isDemoSnapshots={app.profile?.source === 'demo' && app.rawSnapshots.length === 0}
             catalog={app.catalog}
             chunirec={app.chunirec}
             wikiwiki={app.wikiwiki}
@@ -164,8 +162,6 @@ export function App() {
             currentVersion={app.currentVersion}
             syncingKey={app.syncingKey}
             onSelectTrendVersion={app.selectTrendVersion}
-            onSaveSnapshot={app.saveCurrentSnapshot}
-            onDeleteSnapshot={app.removeSnapshot}
             onSyncSongs={app.syncSongs}
             onSyncChunirec={app.syncChunirec}
             onSyncWikiwiki={app.syncWikiwiki}

@@ -1,6 +1,5 @@
 import type {
   ChunirecCache,
-  HistorySnapshot,
   LxnsCatalog,
   LxnsRatingTrendPoint,
   PlayerProfile,
@@ -13,7 +12,6 @@ export interface BootstrapResponse {
   chunirec: ChunirecCache | null;
   wikiwiki: WikiTagsCache | null;
   customTags: Record<string, string[]>;
-  snapshots: HistorySnapshot[];
   savedConfig: {
     hasPersonalToken: boolean;
     hasDevToken: boolean;
@@ -103,16 +101,5 @@ export const apiClient = {
     apiJson<{ ok: boolean; customTags: Record<string, string[]> }>('/api/custom-tags', {
       method: 'PUT',
       body: JSON.stringify({ replaceAll }),
-    }),
-
-  saveSnapshot: (snapshot: HistorySnapshot) =>
-    apiJson<{ ok: boolean; snapshots: HistorySnapshot[] }>('/api/snapshots', {
-      method: 'POST',
-      body: JSON.stringify(snapshot),
-    }),
-
-  deleteSnapshot: (id: string) =>
-    apiJson<{ ok: boolean; snapshots: HistorySnapshot[] }>(`/api/snapshots/${encodeURIComponent(id)}`, {
-      method: 'DELETE',
     }),
 };

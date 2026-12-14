@@ -6,7 +6,6 @@ import { computeBestsBreakdown } from '@shared/rating';
 import { pickDefaultTargetRank } from '@shared/recommender';
 import type {
   ChunirecCache,
-  HistorySnapshot,
   LxnsCatalog,
   LxnsRatingTrendPoint,
   PlayerProfile,
@@ -27,7 +26,6 @@ export function useChuniApp() {
   const [chunirec, setChunirec] = useState<ChunirecCache | null>(null);
   const [wikiwiki, setWikiwiki] = useState<WikiTagsCache | null>(null);
   const [customTags, setCustomTags] = useState<Record<string, string[]>>({});
-  const [snapshots, setSnapshots] = useState<HistorySnapshot[]>([]);
   const [savedConfig, setSavedConfig] = useState<BootstrapResponse['savedConfig']>({
     hasPersonalToken: false,
     hasDevToken: false,
@@ -41,7 +39,6 @@ export function useChuniApp() {
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
   const [scores, setScores] = useState<PlayerScore[]>([]);
   const [ratingTrend, setRatingTrend] = useState<LxnsRatingTrendPoint[]>([]);
-  const [demoHistory, setDemoHistory] = useState<HistorySnapshot[]>([]);
   const [syncingKey, setSyncingKey] = useState<'songs' | 'chunirec' | 'wikiwiki' | 'player' | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -63,7 +60,6 @@ export function useChuniApp() {
         setChunirec(res.chunirec);
         setWikiwiki(res.wikiwiki);
         setCustomTags(res.customTags ?? {});
-        setSnapshots(res.snapshots ?? []);
         setSavedConfig(res.savedConfig);
         const initVer = res.savedConfig.currentVersion || 24000;
         setCurrentVersion(initVer);
@@ -123,7 +119,6 @@ export function useChuniApp() {
             const demo = generateDemoPlayer(initEnriched.charts);
             setProfile(demo.profile);
             setScores(demo.scores);
-            setDemoHistory(demo.demoHistory);
             setRatingTrend(demo.demoTrend);
           }
         }
@@ -156,7 +151,6 @@ export function useChuniApp() {
       const demo = generateDemoPlayer(enriched.charts);
       setProfile(demo.profile);
       setScores(demo.scores);
-      setDemoHistory(demo.demoHistory);
       setRatingTrend(demo.demoTrend);
     }
   }, [loading, enriched.charts, profile]);
@@ -193,7 +187,6 @@ export function useChuniApp() {
     const demo = generateDemoPlayer(enriched.charts);
     setProfile(demo.profile);
     setScores(demo.scores);
-    setDemoHistory(demo.demoHistory);
     setRatingTrend(demo.demoTrend);
     showToast('已切换到演示模式（16.25 Rating 拟真样本）');
   }, [enriched.charts, showToast]);
@@ -298,32 +291,6 @@ export function useChuniApp() {
     [showToast]
   );
 
-  const saveCurrentSnapshot = useCallback(async () => {
-    if (!profile) return;
-    const snap: HistorySnapshot = {
-      id: `snap-${Date.now()}`,
-      capturedAt: new Date().toISOString(),
-      playerName: profile.name,
-      source: profile.source,
-      totalRating: bests.totalRating,
-      b30Average: Number(bests.b30Average.toFixed(2)),
-      n20Average: Number(bests.n20Average.toFixed(2)),
-      scoreCount: scores.length,
-    };
-    const res = await apiClient.saveSnapshot(snap);
-    setSnapshots(res.snapshots);
-    showToast(`已记录快照：${profile.name} (${bests.totalRating.toFixed(2)})`);
-  }, [profile, bests, scores.length, showToast]);
-
-  const removeSnapshot = useCallback(
-    async (id: string) => {
-      const res = await apiClient.deleteSnapshot(id);
-      setSnapshots(res.snapshots);
-      showToast('已删除该历史快照');
-    },
-    [showToast]
-  );
-
   const selectTrendVersion = useCallback(
     async (version: number) => {
       setTrendVersion(version);
@@ -362,25 +329,6 @@ export function useChuniApp() {
     [profile, showToast]
   );
 
-  const displaySnapshots = useMemo(() => {
-    if (profile?.source === 'demo' && snapshots.length === 0) {
-      return [
-        ...demoHistory,
-        {
-          id: 'demo-now',
-          capturedAt: new Date().toISOString(),
-          playerName: profile.name,
-          source: 'demo' as const,
-          totalRating: bests.totalRating,
-          b30Average: Number(bests.b30Average.toFixed(2)),
-          n20Average: Number(bests.n20Average.toFixed(2)),
-          scoreCount: scores.length,
-        },
-      ];
-    }
-    return snapshots;
-  }, [profile, snapshots, demoHistory, bests, scores.length]);
-
   return {
     loading,
     error,
@@ -390,8 +338,6 @@ export function useChuniApp() {
     chunirec,
     wikiwiki,
     customTags,
-    snapshots: displaySnapshots,
-    rawSnapshots: snapshots,
     savedConfig,
     currentVersion,
     trendVersion,
@@ -413,8 +359,6 @@ export function useChuniApp() {
     syncWikiwiki,
     updateCustomTags,
     importCustomTags,
-    saveCurrentSnapshot,
-    removeSnapshot,
     changeCurrentVersion,
     selectTrendVersion,
   };

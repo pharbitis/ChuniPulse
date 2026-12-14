@@ -400,25 +400,6 @@ export interface LxnsRatingTrendPoint {
   new_bests_rating?: number | null;
 }
 
-export interface HistorySnapshot {
-  id: string;
-  capturedAt: string;
-  playerName: string;
-  source: 'personal' | 'dev' | 'demo';
-  totalRating: number;
-  b30Average: number;
-  n20Average: number;
-  scoreCount: number;
-  topChanges?: Array<{
-    chartKey: string;
-    title: string;
-    difficultyCode: DifficultyCode;
-    oldScore: number | null;
-    newScore: number;
-    ratingDelta: number;
-  }>;
-}
-
 export interface SavedConfig {
   personalToken?: string;
   devToken?: string;

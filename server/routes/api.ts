@@ -1,11 +1,8 @@
 import { Router } from 'express';
-import type { HistorySnapshot, SavedConfig } from '../../shared/types.js';
+import type { SavedConfig } from '../../shared/types.js';
 import {
-  appendHistorySnapshot,
-  deleteHistorySnapshot,
   loadChunirecCache,
   loadCustomTags,
-  loadHistorySnapshots,
   loadSavedConfig,
   loadSongsCache,
   loadWikiCache,
@@ -78,9 +75,8 @@ apiRouter.get('/bootstrap', async (_req, res) => {
       }
     }
 
-    const [customTags, snapshots, savedConfig] = await Promise.all([
+    const [customTags, savedConfig] = await Promise.all([
       loadCustomTags(),
-      loadHistorySnapshots(),
       loadSavedConfig(),
     ]);
 
@@ -89,7 +85,6 @@ apiRouter.get('/bootstrap', async (_req, res) => {
       chunirec,
       wikiwiki,
       customTags,
-      snapshots,
       savedConfig: {
         hasPersonalToken: Boolean(savedConfig.personalToken),
         hasDevToken: Boolean(savedConfig.devToken),
@@ -247,29 +242,6 @@ apiRouter.put('/custom-tags', async (req, res) => {
     }
     await saveCustomTags(current);
     res.json({ ok: true, customTags: current });
-  } catch (err) {
-    handleRouteError(err, res);
-  }
-});
-
-apiRouter.post('/snapshots', async (req, res) => {
-  try {
-    const snap = req.body as HistorySnapshot;
-    if (!snap || !snap.id || typeof snap.totalRating !== 'number') {
-      res.status(400).json({ error: '快照数据格式无效' });
-      return;
-    }
-    const snapshots = await appendHistorySnapshot(snap);
-    res.json({ ok: true, snapshots });
-  } catch (err) {
-    handleRouteError(err, res);
-  }
-});
-
-apiRouter.delete('/snapshots/:id', async (req, res) => {
-  try {
-    const snapshots = await deleteHistorySnapshot(req.params.id);
-    res.json({ ok: true, snapshots });
   } catch (err) {
     handleRouteError(err, res);
   }

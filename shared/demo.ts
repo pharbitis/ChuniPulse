@@ -1,6 +1,5 @@
 import type {
   EnrichedChart,
-  HistorySnapshot,
   LxnsRatingTrendPoint,
   PlayerProfile,
   PlayerScore,
@@ -31,7 +30,6 @@ function mulberry32(seed: number) {
 export function generateDemoPlayer(charts: EnrichedChart[]): {
   profile: PlayerProfile;
   scores: PlayerScore[];
-  demoHistory: HistorySnapshot[];
   demoTrend: LxnsRatingTrendPoint[];
 } {
   const rand = mulberry32(20261213);
@@ -120,50 +118,6 @@ export function generateDemoPlayer(charts: EnrichedChart[]): {
     source: 'demo',
   };
 
-  // Sample historical curve for Demo Mode's History view
-  const demoHistory: HistorySnapshot[] = [
-    {
-      id: 'demo-1',
-      capturedAt: '2026-10-18T11:20:00Z',
-      playerName: profile.name,
-      source: 'demo',
-      totalRating: 15.86,
-      b30Average: 16.01,
-      n20Average: 15.64,
-      scoreCount: 165,
-    },
-    {
-      id: 'demo-2',
-      capturedAt: '2026-11-01T14:10:00Z',
-      playerName: profile.name,
-      source: 'demo',
-      totalRating: 15.98,
-      b30Average: 16.12,
-      n20Average: 15.77,
-      scoreCount: 184,
-    },
-    {
-      id: 'demo-3',
-      capturedAt: '2026-11-16T19:45:00Z',
-      playerName: profile.name,
-      source: 'demo',
-      totalRating: 16.08,
-      b30Average: 16.21,
-      n20Average: 15.89,
-      scoreCount: 198,
-    },
-    {
-      id: 'demo-4',
-      capturedAt: '2026-12-01T16:00:00Z',
-      playerName: profile.name,
-      source: 'demo',
-      totalRating: 16.17,
-      b30Average: 16.29,
-      n20Average: 15.99,
-      scoreCount: 211,
-    },
-  ];
-
   const demoTrend: LxnsRatingTrendPoint[] = [
     { date: '2026-10-12', rating: 15.81, bests_rating: 15.96, new_bests_rating: 15.58 },
     { date: '2026-10-20', rating: 15.87, bests_rating: 16.02, new_bests_rating: 15.64 },
@@ -175,5 +129,5 @@ export function generateDemoPlayer(charts: EnrichedChart[]): {
     { date: '2026-12-13', rating: 16.17, bests_rating: 16.36, new_bests_rating: 15.9 },
   ];
 
-  return { profile, scores, demoHistory, demoTrend };
+  return { profile, scores, demoTrend };
 }
