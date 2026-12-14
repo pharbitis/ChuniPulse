@@ -1,4 +1,10 @@
-import type { EnrichedChart, HistorySnapshot, PlayerProfile, PlayerScore } from './types.js';
+import type {
+  EnrichedChart,
+  HistorySnapshot,
+  LxnsRatingTrendPoint,
+  PlayerProfile,
+  PlayerScore,
+} from './types.js';
 import { calculateSingleRating, getRankFromScore } from './rating.js';
 
 /**
@@ -26,6 +32,7 @@ export function generateDemoPlayer(charts: EnrichedChart[]): {
   profile: PlayerProfile;
   scores: PlayerScore[];
   demoHistory: HistorySnapshot[];
+  demoTrend: LxnsRatingTrendPoint[];
 } {
   const rand = mulberry32(20261213);
   const released = charts.filter((c) => c.isReleasedCN && c.constant >= 11.5 && c.constant <= 15.2);
@@ -157,5 +164,16 @@ export function generateDemoPlayer(charts: EnrichedChart[]): {
     },
   ];
 
-  return { profile, scores, demoHistory };
+  const demoTrend: LxnsRatingTrendPoint[] = [
+    { date: '2026-10-12', rating: 15.81, bests_rating: 15.96, new_bests_rating: 15.58 },
+    { date: '2026-10-20', rating: 15.87, bests_rating: 16.02, new_bests_rating: 15.64 },
+    { date: '2026-10-28', rating: 15.93, bests_rating: 16.09, new_bests_rating: 15.69 },
+    { date: '2026-11-05', rating: 15.99, bests_rating: 16.15, new_bests_rating: 15.75 },
+    { date: '2026-11-15', rating: 16.05, bests_rating: 16.22, new_bests_rating: 15.79 },
+    { date: '2026-11-24', rating: 16.1, bests_rating: 16.28, new_bests_rating: 15.83 },
+    { date: '2026-12-03', rating: 16.14, bests_rating: 16.32, new_bests_rating: 15.87 },
+    { date: '2026-12-13', rating: 16.17, bests_rating: 16.36, new_bests_rating: 15.9 },
+  ];
+
+  return { profile, scores, demoHistory, demoTrend };
 }

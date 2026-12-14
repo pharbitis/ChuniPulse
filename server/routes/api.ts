@@ -19,8 +19,10 @@ import {
   ApiClientError,
   fetchChunirecStatsLive,
   fetchDevLxnsData,
+  fetchDevLxnsTrend,
   fetchLxnsCatalog,
   fetchPersonalLxnsData,
+  fetchPersonalLxnsTrend,
   fetchWikiwikiTagsLive,
 } from '../services/lxnsClient.js';
 
@@ -134,10 +136,11 @@ apiRouter.post('/sync/wikiwiki', async (_req, res) => {
 
 apiRouter.post('/player/personal', async (req, res) => {
   try {
-    const body = req.body as { token?: string; remember?: boolean };
+    const body = req.body as { token?: string; remember?: boolean; version?: number };
     const saved = await loadSavedConfig();
     const token = body.token?.trim() || saved.personalToken || '';
-    const data = await fetchPersonalLxnsData(token);
+    const version = body.version ?? saved.currentVersion ?? 24000;
+    const data = await fetchPersonalLxnsData(token, version);
 
     if (body.remember && body.token?.trim()) {
       await saveConfig({ ...saved, personalToken: body.token.trim() });
@@ -156,13 +159,16 @@ apiRouter.post('/player/dev', async (req, res) => {
       friendCode?: string;
       qq?: string;
       remember?: boolean;
+      version?: number;
     };
     const saved = await loadSavedConfig();
     const devToken = body.devToken?.trim() || saved.devToken || '';
+    const version = body.version ?? saved.currentVersion ?? 24000;
     const data = await fetchDevLxnsData({
       devToken,
       friendCode: body.friendCode,
       qq: body.qq,
+      version,
     });
 
     if (body.remember) {
@@ -176,6 +182,31 @@ apiRouter.post('/player/dev', async (req, res) => {
     }
 
     res.json(data);
+  } catch (err) {
+    handleRouteError(err, res);
+  }
+});
+
+apiRouter.post('/player/trend', async (req, res) => {
+  try {
+    const body = req.body as {
+      source?: 'personal' | 'dev';
+      friendCode?: string;
+      version?: number;
+    };
+    const saved = await loadSavedConfig();
+    const version = body.version ?? saved.currentVersion ?? 24000;
+    if (body.source === 'dev') {
+      const trend = await fetchDevLxnsTrend({
+        devToken: saved.devToken ?? '',
+        friendCode: body.friendCode ?? saved.friendCode ?? '',
+        version,
+      });
+      res.json({ trend });
+      return;
+    }
+    const trend = await fetchPersonalLxnsTrend(saved.personalToken ?? '', version);
+    res.json({ trend });
   } catch (err) {
     handleRouteError(err, res);
   }

@@ -1,8 +1,10 @@
+import { normalizeLxnsTrend } from '../../shared/rating.js';
 import type {
   ChunirecCache,
   ChunirecChartStat,
   LxnsCatalog,
   LxnsGenre,
+  LxnsRatingTrendPoint,
   LxnsSong,
   LxnsVersion,
   PlayerProfile,
@@ -113,9 +115,58 @@ export async function fetchLxnsCatalog(): Promise<LxnsCatalog> {
   };
 }
 
-export async function fetchPersonalLxnsData(personalToken: string): Promise<{
+export async function fetchPersonalLxnsTrend(
+  personalToken: string,
+  version: number = 24000
+): Promise<LxnsRatingTrendPoint[]> {
+  const token = personalToken.trim();
+  if (!token) return [];
+  try {
+    const res = await fetchWithTimeout(
+      `${LXNS_BASE}/user/chunithm/player/trend?version=${encodeURIComponent(String(version))}`,
+      { headers: { 'X-User-Token': token } },
+      20000
+    );
+    if (!res.ok) return [];
+    const json = (await res.json()) as { data?: LxnsRatingTrendPoint[] } | LxnsRatingTrendPoint[];
+    const list = Array.isArray(json) ? json : (json.data ?? []);
+    return normalizeLxnsTrend(list);
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchDevLxnsTrend(opts: {
+  devToken: string;
+  friendCode: string;
+  version?: number;
+}): Promise<LxnsRatingTrendPoint[]> {
+  const token = opts.devToken.trim();
+  const fc = opts.friendCode.trim();
+  if (!token || !fc) return [];
+  try {
+    const ver = opts.version ?? 24000;
+    const res = await fetchWithTimeout(
+      `${LXNS_BASE}/chunithm/player/${encodeURIComponent(fc)}/trend?version=${encodeURIComponent(String(ver))}`,
+      { headers: { Authorization: token } },
+      20000
+    );
+    if (!res.ok) return [];
+    const json = (await res.json()) as { data?: LxnsRatingTrendPoint[] } | LxnsRatingTrendPoint[];
+    const list = Array.isArray(json) ? json : (json.data ?? []);
+    return normalizeLxnsTrend(list);
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPersonalLxnsData(
+  personalToken: string,
+  version: number = 24000
+): Promise<{
   profile: PlayerProfile;
   scores: PlayerScore[];
+  trend: LxnsRatingTrendPoint[];
 }> {
   const token = personalToken.trim();
   if (!token) {
@@ -123,9 +174,10 @@ export async function fetchPersonalLxnsData(personalToken: string): Promise<{
   }
 
   const headers = { 'X-User-Token': token };
-  const [playerRes, scoresRes] = await Promise.all([
+  const [playerRes, scoresRes, trend] = await Promise.all([
     fetchWithTimeout(`${LXNS_BASE}/user/chunithm/player`, { headers }),
     fetchWithTimeout(`${LXNS_BASE}/user/chunithm/player/scores`, { headers }, 30000),
+    fetchPersonalLxnsTrend(token, version),
   ]);
 
   if (!playerRes.ok) {
@@ -156,16 +208,18 @@ export async function fetchPersonalLxnsData(personalToken: string): Promise<{
     source: 'personal',
   };
 
-  return { profile, scores };
+  return { profile, scores, trend };
 }
 
 export async function fetchDevLxnsData(opts: {
   devToken: string;
   friendCode?: string;
   qq?: string;
+  version?: number;
 }): Promise<{
   profile: PlayerProfile;
   scores: PlayerScore[];
+  trend: LxnsRatingTrendPoint[];
 }> {
   const token = opts.devToken.trim();
   if (!token) {
@@ -232,6 +286,12 @@ export async function fetchDevLxnsData(opts: {
     scores = [...(d.bests ?? []), ...(d.selections ?? []), ...(d.new_bests ?? [])];
   }
 
+  const trend = await fetchDevLxnsTrend({
+    devToken: token,
+    friendCode,
+    version: opts.version ?? 24000,
+  });
+
   const profile: PlayerProfile = {
     name: playerObj.name ?? `Player ${friendCode}`,
     level: playerObj.level ?? 1,
@@ -245,7 +305,7 @@ export async function fetchDevLxnsData(opts: {
     source: 'dev',
   };
 
-  return { profile, scores };
+  return { profile, scores, trend };
 }
 
 function sleep(ms: number) {

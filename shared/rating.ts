@@ -4,6 +4,7 @@ import type {
   DifficultyCode,
   DifficultyIndex,
   EnrichedChart,
+  LxnsRatingTrendPoint,
   PlayerScore,
   RankLabel,
   TargetRank,
@@ -175,6 +176,42 @@ export function calculateScoreTolerance(
     maxMissExact: Number(maxMissExact.toFixed(1)),
     maxRedJusticeOnly: Math.floor(allowedDeduction / pointsPerRedJustice + 1e-7),
   };
+}
+
+/**
+ * Normalizes raw LXNS RatingTrend[] records: filters out empty/zero entries,
+ * keeps the latest/highest entry per calendar day (YYYY-MM-DD), and sorts ascending by date.
+ */
+export function normalizeLxnsTrend(raw: LxnsRatingTrendPoint[]): LxnsRatingTrendPoint[] {
+  const byDay = new Map<string, LxnsRatingTrendPoint>();
+  for (const item of raw) {
+    if (!item || !item.date || !Number.isFinite(item.rating) || item.rating <= 0) continue;
+    const day = item.date.trim().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    const normalized: LxnsRatingTrendPoint = {
+      ...item,
+      date: day,
+      rating: Number(item.rating.toFixed(2)),
+      bests_rating: Number((item.bests_rating ?? 0).toFixed(2)),
+      selections_rating:
+        item.selections_rating !== undefined ? Number(item.selections_rating.toFixed(2)) : undefined,
+      recents_rating:
+        item.recents_rating !== undefined && item.recents_rating !== null
+          ? Number(item.recents_rating.toFixed(2))
+          : null,
+      new_bests_rating:
+        item.new_bests_rating !== undefined && item.new_bests_rating !== null
+          ? Number(item.new_bests_rating.toFixed(2))
+          : null,
+    };
+
+    const existing = byDay.get(day);
+    if (!existing || normalized.rating >= existing.rating) {
+      byDay.set(day, normalized);
+    }
+  }
+
+  return Array.from(byDay.values()).sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export interface RatingTierInfo {

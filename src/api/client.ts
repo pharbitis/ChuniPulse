@@ -2,6 +2,7 @@ import type {
   ChunirecCache,
   HistorySnapshot,
   LxnsCatalog,
+  LxnsRatingTrendPoint,
   PlayerProfile,
   PlayerScore,
   WikiTagsCache,
@@ -56,14 +57,32 @@ export const apiClient = {
       method: 'POST',
     }),
 
-  fetchPersonalPlayer: (token: string, remember: boolean) =>
-    apiJson<{ profile: PlayerProfile; scores: PlayerScore[] }>('/api/player/personal', {
-      method: 'POST',
-      body: JSON.stringify({ token, remember }),
-    }),
+  fetchPersonalPlayer: (token: string, remember: boolean, version?: number) =>
+    apiJson<{ profile: PlayerProfile; scores: PlayerScore[]; trend: LxnsRatingTrendPoint[] }>(
+      '/api/player/personal',
+      {
+        method: 'POST',
+        body: JSON.stringify({ token, remember, version }),
+      }
+    ),
 
-  fetchDevPlayer: (payload: { devToken: string; friendCode?: string; qq?: string; remember: boolean }) =>
-    apiJson<{ profile: PlayerProfile; scores: PlayerScore[] }>('/api/player/dev', {
+  fetchDevPlayer: (payload: {
+    devToken: string;
+    friendCode?: string;
+    qq?: string;
+    remember: boolean;
+    version?: number;
+  }) =>
+    apiJson<{ profile: PlayerProfile; scores: PlayerScore[]; trend: LxnsRatingTrendPoint[] }>(
+      '/api/player/dev',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    ),
+
+  fetchPlayerTrend: (payload: { source: 'personal' | 'dev'; friendCode?: string; version: number }) =>
+    apiJson<{ trend: LxnsRatingTrendPoint[] }>('/api/player/trend', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

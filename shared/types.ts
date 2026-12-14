@@ -391,6 +391,15 @@ export interface SkillDiagnosis {
   prescriptions: CoachingPrescription[];
 }
 
+export interface LxnsRatingTrendPoint {
+  date: string;
+  rating: number;
+  bests_rating: number;
+  selections_rating?: number;
+  recents_rating?: number | null;
+  new_bests_rating?: number | null;
+}
+
 export interface HistorySnapshot {
   id: string;
   capturedAt: string;

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   calculateSingleRating,
   calculateScoreTolerance,
+  normalizeLxnsTrend,
   getRankFromScore,
   getTargetScoreForRank,
   getMinimumScoreForRating,
@@ -145,6 +146,20 @@ describe('CHUNITHM Rating Engine (NEW ~ X-VERSE)', () => {
 
     // Invalid total notes returns null
     expect(calculateScoreTolerance(0, 1007500, 0)).toBeNull();
+  });
+
+  it('normalizes, deduplicates by day, and sorts LXNS RatingTrend points chronologically', () => {
+    const raw = [
+      { date: '2026-12-10T10:00:00Z', rating: 16.21, bests_rating: 16.35, new_bests_rating: 16.0 },
+      { date: '2026-11-20', rating: 16.05, bests_rating: 16.2, new_bests_rating: 15.82 },
+      { date: '2026-12-10T18:00:00Z', rating: 16.24, bests_rating: 16.38, new_bests_rating: 16.03 },
+      { date: '2026-11-01', rating: 0, bests_rating: 0, new_bests_rating: 0 },
+    ];
+    const norm = normalizeLxnsTrend(raw);
+    expect(norm).toHaveLength(2);
+    expect(norm[0].date).toBe('2026-11-20');
+    expect(norm[1].date).toBe('2026-12-10');
+    expect(norm[1].rating).toBe(16.24);
   });
 });
 

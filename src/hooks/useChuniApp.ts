@@ -8,6 +8,7 @@ import type {
   ChunirecCache,
   HistorySnapshot,
   LxnsCatalog,
+  LxnsRatingTrendPoint,
   PlayerProfile,
   PlayerScore,
   TargetRank,
@@ -36,8 +37,10 @@ export function useChuniApp() {
   });
 
   const [currentVersion, setCurrentVersion] = useState<number>(24000);
+  const [trendVersion, setTrendVersion] = useState<number>(24000);
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
   const [scores, setScores] = useState<PlayerScore[]>([]);
+  const [ratingTrend, setRatingTrend] = useState<LxnsRatingTrendPoint[]>([]);
   const [demoHistory, setDemoHistory] = useState<HistorySnapshot[]>([]);
   const [syncingKey, setSyncingKey] = useState<'songs' | 'chunirec' | 'wikiwiki' | 'player' | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -64,16 +67,18 @@ export function useChuniApp() {
         setSavedConfig(res.savedConfig);
         const initVer = res.savedConfig.currentVersion || 24000;
         setCurrentVersion(initVer);
+        setTrendVersion(initVer);
         const initWarnings = [...(res.warnings ?? [])];
 
         // Auto-login if a saved local LXNS token exists; gracefully fall back to Demo Mode on error
         let loggedIn = false;
         if (res.savedConfig.hasPersonalToken) {
           try {
-            const data = await apiClient.fetchPersonalPlayer('', false);
+            const data = await apiClient.fetchPersonalPlayer('', false, initVer);
             if (!active) return;
             setProfile(data.profile);
             setScores(data.scores);
+            setRatingTrend(data.trend ?? []);
             loggedIn = true;
             showToast(`已自动登录：${data.profile.name}（${data.scores.length} 条成绩）`);
           } catch (autoErr) {
@@ -88,10 +93,12 @@ export function useChuniApp() {
               friendCode: res.savedConfig.friendCode || undefined,
               qq: res.savedConfig.qq || undefined,
               remember: false,
+              version: initVer,
             });
             if (!active) return;
             setProfile(data.profile);
             setScores(data.scores);
+            setRatingTrend(data.trend ?? []);
             loggedIn = true;
             showToast(`已自动加载：${data.profile.name}（${data.scores.length} 条成绩）`);
           } catch (autoErr) {
@@ -117,6 +124,7 @@ export function useChuniApp() {
             setProfile(demo.profile);
             setScores(demo.scores);
             setDemoHistory(demo.demoHistory);
+            setRatingTrend(demo.demoTrend);
           }
         }
       } catch (err) {
@@ -149,6 +157,7 @@ export function useChuniApp() {
       setProfile(demo.profile);
       setScores(demo.scores);
       setDemoHistory(demo.demoHistory);
+      setRatingTrend(demo.demoTrend);
     }
   }, [loading, enriched.charts, profile]);
 
@@ -185,6 +194,7 @@ export function useChuniApp() {
     setProfile(demo.profile);
     setScores(demo.scores);
     setDemoHistory(demo.demoHistory);
+    setRatingTrend(demo.demoTrend);
     showToast('已切换到演示模式（16.25 Rating 拟真样本）');
   }, [enriched.charts, showToast]);
 
@@ -192,9 +202,10 @@ export function useChuniApp() {
     async (token: string, remember: boolean) => {
       setSyncingKey('player');
       try {
-        const data = await apiClient.fetchPersonalPlayer(token, remember);
+        const data = await apiClient.fetchPersonalPlayer(token, remember, currentVersion);
         setProfile(data.profile);
         setScores(data.scores);
+        setRatingTrend(data.trend ?? []);
         if (remember && token.trim()) {
           setSavedConfig((prev) => ({ ...prev, hasPersonalToken: true }));
         }
@@ -203,16 +214,17 @@ export function useChuniApp() {
         setSyncingKey(null);
       }
     },
-    [showToast]
+    [currentVersion, showToast]
   );
 
   const connectDev = useCallback(
     async (payload: { devToken: string; friendCode?: string; qq?: string; remember: boolean }) => {
       setSyncingKey('player');
       try {
-        const data = await apiClient.fetchDevPlayer(payload);
+        const data = await apiClient.fetchDevPlayer({ ...payload, version: currentVersion });
         setProfile(data.profile);
         setScores(data.scores);
+        setRatingTrend(data.trend ?? []);
         if (payload.remember) {
           setSavedConfig((prev) => ({
             ...prev,
@@ -226,7 +238,7 @@ export function useChuniApp() {
         setSyncingKey(null);
       }
     },
-    [showToast]
+    [currentVersion, showToast]
   );
 
   const syncSongs = useCallback(async () => {
@@ -312,13 +324,42 @@ export function useChuniApp() {
     [showToast]
   );
 
+  const selectTrendVersion = useCallback(
+    async (version: number) => {
+      setTrendVersion(version);
+      if (!profile || profile.source === 'demo') return;
+      try {
+        const res = await apiClient.fetchPlayerTrend({
+          source: profile.source,
+          friendCode: profile.friend_code ? String(profile.friend_code) : undefined,
+          version,
+        });
+        setRatingTrend(res.trend ?? []);
+      } catch {
+        setRatingTrend([]);
+      }
+    },
+    [profile]
+  );
+
   const changeCurrentVersion = useCallback(
     async (version: number) => {
       setCurrentVersion(version);
+      setTrendVersion(version);
       await apiClient.saveCurrentVersion(version).catch(() => {});
+      if (profile && profile.source !== 'demo') {
+        apiClient
+          .fetchPlayerTrend({
+            source: profile.source,
+            friendCode: profile.friend_code ? String(profile.friend_code) : undefined,
+            version,
+          })
+          .then((res) => setRatingTrend(res.trend ?? []))
+          .catch(() => {});
+      }
       showToast(`已切换 New 20 版本基准为 ${version}`);
     },
-    [showToast]
+    [profile, showToast]
   );
 
   const displaySnapshots = useMemo(() => {
@@ -353,8 +394,10 @@ export function useChuniApp() {
     rawSnapshots: snapshots,
     savedConfig,
     currentVersion,
+    trendVersion,
     profile,
     scores,
+    ratingTrend,
     scoreMap,
     charts: enriched.charts,
     chartMap: enriched.chartMap,
@@ -373,5 +416,6 @@ export function useChuniApp() {
     saveCurrentSnapshot,
     removeSnapshot,
     changeCurrentVersion,
+    selectTrendVersion,
   };
 }
