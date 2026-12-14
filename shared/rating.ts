@@ -112,6 +112,71 @@ export function isInHighSlopeZone(score: number): boolean {
   return score >= 1005000 && score < 1007500;
 }
 
+export interface ScoreToleranceBudget {
+  totalNotes: number;
+  targetScore: number;
+  allowedDeduction: number;
+  pointsPerRedJustice: number;
+  pointsPerAttack: number;
+  pointsPerMiss: number;
+  assumedRedJusticeRatio: number;
+  assumedRedJusticeCount: number;
+  assumedRedJusticeLoss: number;
+  remainingDeduction: number;
+  maxAttack: number;
+  maxAttackExact: number;
+  maxMiss: number;
+  maxMissExact: number;
+  maxRedJusticeOnly: number;
+}
+
+/**
+ * Exact CHUNITHM judgment error budget for reaching `targetScore` on a chart with `totalNotes`.
+ * Official weights: J-Crit = 1.01, JUSTICE (Red J) = 1.00 (-10,000/N),
+ * ATTACK = 0.50 (-510,000/N), MISS = 0.00 (-1,010,000/N).
+ * Optional `redJusticeRatio` (e.g. 0.05 = 5% notes hit as Red J) reserves realistic accuracy loss first.
+ */
+export function calculateScoreTolerance(
+  totalNotes: number,
+  targetScore: number,
+  redJusticeRatio: number = 0
+): ScoreToleranceBudget | null {
+  if (!Number.isFinite(totalNotes) || totalNotes <= 0) return null;
+
+  const clampedScore = Math.max(0, Math.min(1010000, targetScore));
+  const clampedRatio = Math.max(0, Math.min(1, redJusticeRatio));
+
+  const allowedDeduction = Math.max(0, 1010000 - clampedScore);
+  const pointsPerRedJustice = 10000 / totalNotes;
+  const pointsPerAttack = 510000 / totalNotes;
+  const pointsPerMiss = 1010000 / totalNotes;
+
+  const assumedRedJusticeCount = Math.round(totalNotes * clampedRatio);
+  const assumedRedJusticeLoss = assumedRedJusticeCount * pointsPerRedJustice;
+  const remainingDeduction = Math.max(0, allowedDeduction - assumedRedJusticeLoss);
+
+  const maxAttackExact = remainingDeduction / pointsPerAttack;
+  const maxMissExact = remainingDeduction / pointsPerMiss;
+
+  return {
+    totalNotes,
+    targetScore: clampedScore,
+    allowedDeduction,
+    pointsPerRedJustice,
+    pointsPerAttack,
+    pointsPerMiss,
+    assumedRedJusticeRatio: clampedRatio,
+    assumedRedJusticeCount,
+    assumedRedJusticeLoss,
+    remainingDeduction,
+    maxAttack: Math.floor(maxAttackExact + 1e-7),
+    maxAttackExact: Number(maxAttackExact.toFixed(1)),
+    maxMiss: Math.floor(maxMissExact + 1e-7),
+    maxMissExact: Number(maxMissExact.toFixed(1)),
+    maxRedJusticeOnly: Math.floor(allowedDeduction / pointsPerRedJustice + 1e-7),
+  };
+}
+
 export interface RatingTierInfo {
   id:
     | 'rainbow-ex'

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   calculateSingleRating,
+  calculateScoreTolerance,
   getRankFromScore,
   getTargetScoreForRank,
   getMinimumScoreForRating,
@@ -115,6 +116,35 @@ describe('CHUNITHM Rating Engine (NEW ~ X-VERSE)', () => {
     expect(breakdown.nextStepProgress).toBeCloseTo(0.4, 2);
     expect(getRatingTier(17.05).id).toBe('rainbow-ex');
     expect(getRatingTier(16.25).id).toBe('rainbow');
+  });
+
+  it('calculates exact Attack, Miss, and Red Justice tolerance budgets for a target score', () => {
+    // 1000-note chart: 1 RedJ = 10 pts, 1 ATTACK = 510 pts, 1 MISS = 1010 pts
+    const sss = calculateScoreTolerance(1000, 1007500, 0);
+    expect(sss).not.toBeNull();
+    expect(sss!.pointsPerRedJustice).toBeCloseTo(10, 4);
+    expect(sss!.pointsPerAttack).toBeCloseTo(510, 4);
+    expect(sss!.pointsPerMiss).toBeCloseTo(1010, 4);
+    // Allowed deduction = 2500 -> floor(2500/510)=4 ATTACK, floor(2500/1010)=2 MISS, floor(2500/10)=250 RedJ
+    expect(sss!.maxAttack).toBe(4);
+    expect(sss!.maxMiss).toBe(2);
+    expect(sss!.maxRedJusticeOnly).toBe(250);
+
+    // With 5% Red Justice assumption (50 RedJ = 500 pts deducted -> 2000 remaining)
+    // floor(2000/510) = 3 ATTACK, floor(2000/1010) = 1 MISS
+    const sssRealistic = calculateScoreTolerance(1000, 1007500, 0.05);
+    expect(sssRealistic!.assumedRedJusticeCount).toBe(50);
+    expect(sssRealistic!.maxAttack).toBe(3);
+    expect(sssRealistic!.maxMiss).toBe(1);
+
+    // 1,010,000 AJC allows 0 errors
+    const maxScore = calculateScoreTolerance(2000, 1010000, 0);
+    expect(maxScore!.maxAttack).toBe(0);
+    expect(maxScore!.maxMiss).toBe(0);
+    expect(maxScore!.maxRedJusticeOnly).toBe(0);
+
+    // Invalid total notes returns null
+    expect(calculateScoreTolerance(0, 1007500, 0)).toBeNull();
   });
 });
 

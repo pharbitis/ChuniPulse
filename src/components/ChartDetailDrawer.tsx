@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, ExternalLink, Plus, Sliders, Tag, X } from 'lucide-react';
-import { calculateSingleRating, getRankFromScore } from '@shared/rating';
+import { BookOpen, ExternalLink, Plus, ShieldCheck, Sliders, Tag, X } from 'lucide-react';
+import { calculateScoreTolerance, calculateSingleRating, getRankFromScore } from '@shared/rating';
 import type { BestsBreakdown, EnrichedChart, PlayerScore } from '@shared/types';
 import { DiffBadge } from './DiffBadge';
 import { JacketThumb } from './JacketThumb';
@@ -12,6 +12,13 @@ interface ChartDetailDrawerProps {
   onClose: () => void;
   onUpdateCustomTags: (chartKey: string, tags: string[]) => Promise<void>;
 }
+
+const RED_J_PRESETS = [
+  { label: '纯理论 (0%红J)', ratio: 0 },
+  { label: '高准度 (3%红J)', ratio: 0.03 },
+  { label: '常规实战 (5%红J)', ratio: 0.05 },
+  { label: '偏松 (8%红J)', ratio: 0.08 },
+];
 
 const QUICK_CUSTOM_TAGS = [
   '手感极佳',
@@ -31,6 +38,7 @@ export function ChartDetailDrawer({
   onUpdateCustomTags,
 }: ChartDetailDrawerProps) {
   const [simScore, setSimScore] = useState(1007500);
+  const [redJRatio, setRedJRatio] = useState(0);
   const [newTagInput, setNewTagInput] = useState('');
   const [savingTag, setSavingTag] = useState(false);
 
@@ -68,6 +76,29 @@ export function ChartDetailDrawer({
       totalDelta,
     };
   }, [chart, playerScore, bests, simScore]);
+
+  const tolerance = useMemo(() => {
+    if (!chart?.notes?.total) return null;
+    return calculateScoreTolerance(chart.notes.total, simScore, redJRatio);
+  }, [chart?.notes?.total, simScore, redJRatio]);
+
+  const rankTolerances = useMemo(() => {
+    if (!chart?.notes?.total) return [];
+    const total = chart.notes.total;
+    const tiers = [
+      { rank: 'SSS+' as const, score: 1009000 },
+      { rank: 'SSS' as const, score: 1007500 },
+      { rank: 'SS+' as const, score: 1005000 },
+      { rank: 'SS' as const, score: 1000000 },
+    ];
+    return tiers
+      .map((t) => ({
+        rank: t.rank,
+        score: t.score,
+        budget: calculateScoreTolerance(total, t.score, redJRatio),
+      }))
+      .filter((x) => x.budget !== null);
+  }, [chart?.notes?.total, redJRatio]);
 
   if (!chart || !simMetrics) return null;
 
@@ -217,6 +248,146 @@ export function ChartDetailDrawer({
               </div>
             </div>
           </div>
+
+          {/* Live Judgment Tolerance Calculator */}
+          {tolerance && (
+            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border-subtle)' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: 6,
+                  marginBottom: 8,
+                }}
+              >
+                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12.5 }}>
+                  <ShieldCheck size={14} style={{ color: 'var(--accent-emerald)' }} />
+                  达成 {simScore.toLocaleString()} ({simMetrics.simRank}) 容错估算
+                </strong>
+                <span className="num" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                  总物量 {tolerance.totalNotes.toLocaleString()} · 1 MISS ≈ 1.98 ATTACK ≈ 101 红J
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginBottom: 9 }}>
+                {RED_J_PRESETS.map((p) => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    className={`chip ${redJRatio === p.ratio ? 'active' : ''}`}
+                    style={{ fontSize: 11, padding: '2px 7px' }}
+                    onClick={() => setRedJRatio(p.ratio)}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+                <div
+                  style={{
+                    background: 'var(--accent-emerald-bg)',
+                    border: '1px solid var(--accent-emerald-border)',
+                    borderRadius: 8,
+                    padding: '8px 10px',
+                  }}
+                >
+                  <div style={{ fontSize: 11, color: 'var(--accent-emerald)', fontWeight: 600 }}>最多 ATTACK</div>
+                  <div className="num" style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-primary)', marginTop: 1 }}>
+                    {tolerance.maxAttack}{' '}
+                    <small style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-secondary)' }}>个</small>
+                  </div>
+                  <div className="num" style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
+                    单次 −{Math.round(tolerance.pointsPerAttack)} 分
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: 'var(--accent-crimson-bg)',
+                    border: '1px solid var(--accent-crimson-border)',
+                    borderRadius: 8,
+                    padding: '8px 10px',
+                  }}
+                >
+                  <div style={{ fontSize: 11, color: 'var(--accent-crimson)', fontWeight: 600 }}>最多 MISS</div>
+                  <div className="num" style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-primary)', marginTop: 1 }}>
+                    {tolerance.maxMiss}{' '}
+                    <small style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-secondary)' }}>个</small>
+                  </div>
+                  <div className="num" style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
+                    单次 −{Math.round(tolerance.pointsPerMiss)} 分
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: 'var(--accent-amber-bg)',
+                    border: '1px solid var(--accent-amber-border)',
+                    borderRadius: 8,
+                    padding: '8px 10px',
+                  }}
+                >
+                  <div style={{ fontSize: 11, color: 'var(--accent-amber)', fontWeight: 600 }}>
+                    {redJRatio > 0 ? '预留红J (JUSTICE)' : '纯红J上限 (AJ)'}
+                  </div>
+                  <div className="num" style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-primary)', marginTop: 1 }}>
+                    {redJRatio > 0 ? tolerance.assumedRedJusticeCount : tolerance.maxRedJusticeOnly}{' '}
+                    <small style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-secondary)' }}>个</small>
+                  </div>
+                  <div className="num" style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
+                    {redJRatio > 0
+                      ? `约扣 −${Math.round(tolerance.assumedRedJusticeLoss)} 分`
+                      : `单次 −${tolerance.pointsPerRedJustice.toFixed(1)} 分`}
+                  </div>
+                </div>
+              </div>
+
+              {rankTolerances.length > 0 && (
+                <div style={{ marginTop: 10, overflowX: 'auto' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }}>
+                    <thead>
+                      <tr style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-subtle)' }}>
+                        <th style={{ textAlign: 'left', padding: '4px 6px' }}>目标评级</th>
+                        <th style={{ textAlign: 'right', padding: '4px 6px' }}>最多 ATTACK</th>
+                        <th style={{ textAlign: 'right', padding: '4px 6px' }}>最多 MISS</th>
+                        <th style={{ textAlign: 'right', padding: '4px 6px' }}>纯红J (AJ)</th>
+                      </tr>
+                    </thead>
+                    <tbody className="num">
+                      {rankTolerances.map((row) => (
+                        <tr
+                          key={row.rank}
+                          style={{
+                            borderBottom: '1px solid var(--border-subtle)',
+                            background: simScore === row.score ? 'var(--bg-subtle)' : undefined,
+                            cursor: 'pointer',
+                          }}
+                          onClick={() => setSimScore(row.score)}
+                          title={`点击切换模拟分数至 ${row.rank} (${row.score.toLocaleString()})`}
+                        >
+                          <td style={{ padding: '5px 6px' }}>
+                            <span className={`rank-pill ${row.rank}`}>{row.rank}</span>
+                          </td>
+                          <td style={{ textAlign: 'right', padding: '5px 6px', fontWeight: 700, color: 'var(--accent-emerald)' }}>
+                            ≤ {row.budget!.maxAttack} 个
+                          </td>
+                          <td style={{ textAlign: 'right', padding: '5px 6px', fontWeight: 700, color: 'var(--accent-crimson)' }}>
+                            ≤ {row.budget!.maxMiss} 个
+                          </td>
+                          <td style={{ textAlign: 'right', padding: '5px 6px', color: 'var(--text-secondary)' }}>
+                            ≤ {row.budget!.maxRedJusticeOnly} 个
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
         </section>
 
         {/* chunirec Distribution */}
