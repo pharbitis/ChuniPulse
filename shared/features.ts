@@ -36,11 +36,11 @@ const WIKI_CATEGORY_MAP: Record<string, { zhTag: string; groupId: TendencyGroupI
   片手3鍵: { zhTag: '单手3键', groupId: 'keyboard' },
   '4鍵': { zhTag: '4键指押', groupId: 'keyboard' },
   '5鍵': { zhTag: '5键多指', groupId: 'keyboard' },
-  AIR読み替え: { zhTag: '抬手拆解', groupId: 'reading-tech' },
+  AIR読み替え: { zhTag: 'air换手', groupId: 'reading-tech' },
   認識難: { zhTag: '读谱难', groupId: 'reading-tech' },
   巻き込み回避: { zhTag: '防蹭', groupId: 'reading-tech' },
   タプスラ: { zhTag: '点划大滑', groupId: 'tap-slide' },
-  敷譜面: { zhTag: '长条铺底', groupId: 'reading-tech' },
+  敷譜面: { zhTag: '敷铺面', groupId: 'reading-tech' },
   '縦連(交互)': { zhTag: '交互纵连', groupId: 'jack' },
   '縦連(腕押し)': { zhTag: '硬抗纵连', groupId: 'jack' },
   全押し: { zhTag: '全押处理', groupId: 'reading-tech' },
@@ -53,14 +53,14 @@ const WIKI_CATEGORY_MAP: Record<string, { zhTag: string; groupId: TendencyGroupI
   片手トリル: { zhTag: '单手交互', groupId: 'trill-stair' },
   両手トリル: { zhTag: '双手交互', groupId: 'trill-stair' },
   ホールドトリル: { zhTag: '长条交互', groupId: 'trill-stair' },
-  'ホールド＆スライド': { zhTag: '长条滑条', groupId: 'tap-slide' },
+  'ホールド＆スライド': { zhTag: 'HOLD&SLIDE', groupId: 'tap-slide' },
   階段: { zhTag: '楼梯', groupId: 'trill-stair' },
   リズム難: { zhTag: '节奏难', groupId: 'rhythm-soflan' },
-  インペリ配置: { zhTag: '抬手乱打', groupId: 'reading-tech' },
-  布配置: { zhTag: '挥臂甩手', groupId: 'stamina' },
+  インペリ配置: { zhTag: 'air键盘混打', groupId: 'reading-tech' },
+  布配置: { zhTag: '布配置', groupId: 'stamina' },
   盆踊り: { zhTag: '交替大抬手', groupId: 'stamina' },
   ハネリズム: { zhTag: '摇摆拍', groupId: 'rhythm-soflan' },
-  微ズレ: { zhTag: '微错拍', groupId: 'rhythm-soflan' },
+  微ズレ: { zhTag: 'zure', groupId: 'rhythm-soflan' },
   交差: { zhTag: '交叉出张', groupId: 'reading-tech' },
   拘束: { zhTag: '长按拘束', groupId: 'keyboard' },
   分割: { zhTag: '分割小键', groupId: 'keyboard' },
@@ -71,7 +71,7 @@ export function mapWikiCategoryToZh(rawCategory: string): { zhTag: string; group
   const clean = rawCategory.trim();
   if (WIKI_CATEGORY_MAP[clean]) return WIKI_CATEGORY_MAP[clean];
   if (clean.startsWith('総合力')) {
-    return { zhTag: '综合地力', groupId: 'stamina' };
+    return { zhTag: '综合底力', groupId: 'stamina' };
   }
   return { zhTag: clean, groupId: 'reading-tech' };
 }

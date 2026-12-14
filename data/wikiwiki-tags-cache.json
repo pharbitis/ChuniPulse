@@ -183,14 +183,14 @@
       "title": "Resolution",
       "level": "13+",
       "rawCategory": "AIR読み替え",
-      "zhTag": "抬手拆解",
+      "zhTag": "air换手",
       "groupId": "reading-tech"
     },
     {
       "title": "《信仰》 ～ Eudaimonia",
       "level": "13+",
       "rawCategory": "AIR読み替え",
-      "zhTag": "抬手拆解",
+      "zhTag": "air换手",
       "groupId": "reading-tech",
       "comment": "AIR-HOLDの下にノーツが置かれている盆踊りが頻発する。誘導通り取ろうとするとかなりの横移動が必要なので、読み替えたほうが楽かもしれない。"
     },
@@ -198,7 +198,7 @@
       "title": "GODLINESS",
       "level": "14",
       "rawCategory": "AIR読み替え",
-      "zhTag": "抬手拆解",
+      "zhTag": "air换手",
       "groupId": "reading-tech",
       "comment": "誘導通りに取ると、中盤の配置が非常に押しづらい。AIRを読み替えて押すとかなり楽になる。"
     },
@@ -206,7 +206,7 @@
       "title": "ASH",
       "level": "14",
       "rawCategory": "AIR読み替え",
-      "zhTag": "抬手拆解",
+      "zhTag": "air换手",
       "groupId": "reading-tech",
       "comment": "AIR-SLIDE付近にTAPが降る配置に加え、後半は常時AIR-HOLDによる拘束が続く。その間の地上の配置は片手のみでの処理が不可能に近いので、持ち替えるタイミングを決めて工夫しよう。"
     },
@@ -214,7 +214,7 @@
       "title": "YURUSHITE",
       "level": "15",
       "rawCategory": "AIR読み替え",
-      "zhTag": "抬手拆解",
+      "zhTag": "air换手",
       "groupId": "reading-tech",
       "comment": "昔から存在する読み替え系認識難譜面。AIRの配置が交差前提でなければこれ程難しくはならない。"
     },
@@ -222,7 +222,7 @@
       "title": "Schrecklicher Aufstand",
       "level": "15",
       "rawCategory": "AIR読み替え",
-      "zhTag": "抬手拆解",
+      "zhTag": "air换手",
       "groupId": "reading-tech"
     },
     {
@@ -386,21 +386,21 @@
       "title": "Luminous CANDY",
       "level": "12",
       "rawCategory": "敷譜面",
-      "zhTag": "长条铺底",
+      "zhTag": "敷铺面",
       "groupId": "reading-tech"
     },
     {
       "title": "星界のプレアデス",
       "level": "13",
       "rawCategory": "敷譜面",
-      "zhTag": "长条铺底",
+      "zhTag": "敷铺面",
       "groupId": "reading-tech"
     },
     {
       "title": "Yume no hajimari",
       "level": "13+",
       "rawCategory": "敷譜面",
-      "zhTag": "长条铺底",
+      "zhTag": "敷铺面",
       "groupId": "reading-tech",
       "comment": "最初から最後までずっと敷かれている珍しい譜面。どちらかというと後半のリズム難の方が大変かもしれない。"
     },
@@ -408,7 +408,7 @@
       "title": "《種子》 ～ Set You Free",
       "level": "13+",
       "rawCategory": "敷譜面",
-      "zhTag": "长条铺底",
+      "zhTag": "敷铺面",
       "groupId": "reading-tech",
       "comment": "SLIDE上にHOLDや別のSLIDEが乗った配置が非常に多い。 「重複している部分だけ押さえておけば良い」という仕様の理解が必要。"
     },
@@ -416,7 +416,7 @@
       "title": "DRE4M1N9",
       "level": "13+",
       "rawCategory": "敷譜面",
-      "zhTag": "长条铺底",
+      "zhTag": "敷铺面",
       "groupId": "reading-tech",
       "comment": "SLIDE上でHOLDやTAPを処理する地帯があり、リズム難の要素も強い。"
     },
@@ -424,7 +424,7 @@
       "title": "Brightness",
       "level": "14",
       "rawCategory": "敷譜面",
-      "zhTag": "长条铺底",
+      "zhTag": "敷铺面",
       "groupId": "reading-tech",
       "comment": "後半に敷譜面が現れる。SLIDEを取った後そのまま手を離さないようにするのがコツ。青色のレインボーンで誘導があるためそれに従おう。親指でHOLDを押すようにするとやりやすい。"
     },
@@ -432,7 +432,7 @@
       "title": "TECHNOPOLIS 2085",
       "level": "14+",
       "rawCategory": "敷譜面",
-      "zhTag": "长条铺底",
+      "zhTag": "敷铺面",
       "groupId": "reading-tech",
       "comment": "非常にテクニカルな譜面。「中央と両端を分業する」という考え方をこの譜面でマスターしておくと良い。"
     },
@@ -440,7 +440,7 @@
       "title": "HAELEQUIN (Original Remaster)",
       "level": "15",
       "rawCategory": "敷譜面",
-      "zhTag": "长条铺底",
+      "zhTag": "敷铺面",
       "groupId": "reading-tech",
       "comment": "HOLDを押しながら難しい鍵盤を押す譜面。巻き込みやすい上に何故か鍵盤が移動する。"
     },
@@ -1322,21 +1322,21 @@
       "title": "The ether",
       "level": "11+",
       "rawCategory": "ホールド＆スライド",
-      "zhTag": "长条滑条",
+      "zhTag": "HOLD&SLIDE",
       "groupId": "tap-slide"
     },
     {
       "title": "CHAOS",
       "level": "13+",
       "rawCategory": "ホールド＆スライド",
-      "zhTag": "长条滑条",
+      "zhTag": "HOLD&SLIDE",
       "groupId": "tap-slide"
     },
     {
       "title": "Teriqma",
       "level": "14+",
       "rawCategory": "ホールド＆スライド",
-      "zhTag": "长条滑条",
+      "zhTag": "HOLD&SLIDE",
       "groupId": "tap-slide",
       "comment": "終始片手3鍵でホールドを捌く配置が登場する。ホールドで拘束されているところにホールドやタップが降ってくることもあり、巻き込みにも注意を払わなければならない。"
     },
@@ -1344,7 +1344,7 @@
       "title": "月の光",
       "level": "14+",
       "rawCategory": "ホールド＆スライド",
-      "zhTag": "长条滑条",
+      "zhTag": "HOLD&SLIDE",
       "groupId": "tap-slide"
     },
     {
@@ -1488,7 +1488,7 @@
       "title": "GAME IS LIFE",
       "level": "13",
       "rawCategory": "インペリ配置",
-      "zhTag": "抬手乱打",
+      "zhTag": "air键盘混打",
       "groupId": "reading-tech",
       "comment": "最後にインペリ配置が登場する。"
     },
@@ -1496,21 +1496,21 @@
       "title": "010",
       "level": "13+",
       "rawCategory": "インペリ配置",
-      "zhTag": "抬手乱打",
+      "zhTag": "air键盘混打",
       "groupId": "reading-tech"
     },
     {
       "title": "BlazinG AIR",
       "level": "14",
       "rawCategory": "インペリ配置",
-      "zhTag": "抬手乱打",
+      "zhTag": "air键盘混打",
       "groupId": "reading-tech"
     },
     {
       "title": "初音天地開闢神話",
       "level": "14+",
       "rawCategory": "インペリ配置",
-      "zhTag": "抬手乱打",
+      "zhTag": "air键盘混打",
       "groupId": "reading-tech",
       "comment": "中盤に長いインペリ配置の発狂がある。"
     },
@@ -1518,7 +1518,7 @@
       "title": "Imperishable Night 2006 (2016 Refine)",
       "level": "14+",
       "rawCategory": "インペリ配置",
-      "zhTag": "抬手乱打",
+      "zhTag": "air键盘混打",
       "groupId": "reading-tech",
       "comment": "インペリ配置の元祖。"
     },
@@ -1526,28 +1526,28 @@
       "title": "Hainuwele",
       "level": "14+",
       "rawCategory": "インペリ配置",
-      "zhTag": "抬手乱打",
+      "zhTag": "air键盘混打",
       "groupId": "reading-tech"
     },
     {
       "title": "シンデレラ",
       "level": "12",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
       "title": "Catch the Wave",
       "level": "12",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
       "title": "Splash Dance!!",
       "level": "12",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina",
       "comment": "布部分が横に移動し、端FLICKが使えない箇所がある。しっかり擦ろう。"
     },
@@ -1555,7 +1555,7 @@
       "title": "青春サイダー",
       "level": "12+",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina",
       "comment": "一番有名な布配置譜面かもしれない。配置も非常に単純なため、まずはこの譜面で慣れると良い。"
     },
@@ -1563,49 +1563,49 @@
       "title": "Endless Seeker",
       "level": "13",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
       "title": "NYAN-NYA, More! ラブシャイン、Chu♥",
       "level": "13",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
       "title": "A-Yah-YAh-YaH-YAH!",
       "level": "13+",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
       "title": "Jack the GAME",
       "level": "13+",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
       "title": "ONE SAME GOAL",
       "level": "13+",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
       "title": "JIGOKU STATION CENTRAL GATE",
       "level": "14",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
       "title": "Fidget Dancer",
       "level": "14",
       "rawCategory": "布配置",
-      "zhTag": "挥臂甩手",
+      "zhTag": "布配置",
       "groupId": "stamina"
     },
     {
@@ -1757,42 +1757,42 @@
       "title": "異星にいこうね",
       "level": "11",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "サウンドプレイヤー",
       "level": "13",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "アプリコット",
       "level": "13+",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "モノクロトワイライト",
       "level": "13+",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Be4Step",
       "level": "13+",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "Random",
       "level": "14",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan",
       "comment": "ズレ幅が比較的大きいため、ある程度きちんと押す必要がある。"
     },
@@ -1800,14 +1800,14 @@
       "title": "Daphnis",
       "level": "14",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "BlythE",
       "level": "15",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan",
       "comment": "移植元のようなジャラ鍵盤譜面。丁寧に。"
     },
@@ -1815,14 +1815,14 @@
       "title": "チューリングの跡",
       "level": "15",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan"
     },
     {
       "title": "hyperreality",
       "level": "15",
       "rawCategory": "微ズレ",
-      "zhTag": "微错拍",
+      "zhTag": "zure",
       "groupId": "rhythm-soflan"
     },
     {
@@ -2070,49 +2070,49 @@
       "title": "アンビバレンス",
       "level": "12+",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina"
     },
     {
       "title": "Good bye, Merry-Go-Round.",
       "level": "12+",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina"
     },
     {
       "title": "Over Heart",
       "level": "13+",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina"
     },
     {
       "title": "ライトスピード・デイズ",
       "level": "13+",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina"
     },
     {
       "title": "ツクヨミステップ",
       "level": "13+",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina"
     },
     {
       "title": "Twilight",
       "level": "14",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina"
     },
     {
       "title": "真千年女王",
       "level": "14+",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina",
       "comment": "固定4鍵や小粒指押しなどの技術力に加え、2小節に渡る12分縦連や布配置など、体力部分も求められる。"
     },
@@ -2120,7 +2120,7 @@
       "title": "Hainuwele",
       "level": "14+",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina",
       "comment": "混フレ、インペリ配置、4鍵、縦連など様々な要素を含む。"
     },
@@ -2128,7 +2128,7 @@
       "title": "ΩΩPARTS",
       "level": "15",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina",
       "comment": "中盤の巻き込みやすいHOLDや片手トリル、ラスサビの4鍵5鍵などの技術要素に加え、ラストの物量配置に耐える体力も必要となる。"
     },
@@ -2136,7 +2136,7 @@
       "title": "エンドマークに希望と涙を添えて",
       "level": "15",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina",
       "comment": "2-1配置や16分交互などで体力を消費した上で、脳トレ配置や高速螺旋階段、移動トリルといった技術が要求される。"
     },
@@ -2144,7 +2144,7 @@
       "title": "《破滅》 ～ Rhapsody for The End",
       "level": "15",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina",
       "comment": "移動する片手トリル、20分や24分鍵盤、小粒、トリル、拘束配置、4鍵などあらゆるテクニックが要求されるCHUNITHM屈指の総合力譜面。"
     },
@@ -2152,7 +2152,7 @@
       "title": "World Vanquisher",
       "level": "15+",
       "rawCategory": "総合力（実力がついてきたら挑戦！）",
-      "zhTag": "综合地力",
+      "zhTag": "综合底力",
       "groupId": "stamina",
       "comment": "5鍵、タプスラ、敷譜面、布配置、片手トリルなど多様なテクニックが要求される。"
     }

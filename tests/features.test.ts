@@ -6,6 +6,13 @@ describe('Dual-Layer Chart Features & Bayesian Ease Engine', () => {
   it('maps Japanese WIKIWIKI tendency categories to Chinese labels and groups', () => {
     expect(mapWikiCategoryToZh('4鍵')).toEqual({ zhTag: '4键指押', groupId: 'keyboard' });
     expect(mapWikiCategoryToZh('タプスラ')).toEqual({ zhTag: '点划大滑', groupId: 'tap-slide' });
+    expect(mapWikiCategoryToZh('ホールド＆スライド')).toEqual({ zhTag: 'HOLD&SLIDE', groupId: 'tap-slide' });
+    expect(mapWikiCategoryToZh('布配置')).toEqual({ zhTag: '布配置', groupId: 'stamina' });
+    expect(mapWikiCategoryToZh('インペリ配置')).toEqual({ zhTag: 'air键盘混打', groupId: 'reading-tech' });
+    expect(mapWikiCategoryToZh('敷譜面')).toEqual({ zhTag: '敷铺面', groupId: 'reading-tech' });
+    expect(mapWikiCategoryToZh('AIR読み替え')).toEqual({ zhTag: 'air换手', groupId: 'reading-tech' });
+    expect(mapWikiCategoryToZh('微ズレ')).toEqual({ zhTag: 'zure', groupId: 'rhythm-soflan' });
+    expect(mapWikiCategoryToZh('総合力（実力がついてきたら挑戦！）')).toEqual({ zhTag: '综合底力', groupId: 'stamina' });
     expect(mapWikiCategoryToZh('物量')).toEqual({ zhTag: '体力物量', groupId: 'stamina' });
     expect(mapWikiCategoryToZh('巻き込み回避')).toEqual({ zhTag: '防蹭', groupId: 'reading-tech' });
     expect(mapWikiCategoryToZh('ソフラン')).toEqual({ zhTag: '变速', groupId: 'rhythm-soflan' });
