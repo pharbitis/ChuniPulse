@@ -9,6 +9,7 @@
     "dev:web": "vite",
     "bootstrap:data": "tsx scripts/bootstrap-data.ts",
     "build": "vite build && tsc -p tsconfig.server.json",
+    "package": "node scripts/package-release.mjs",
     "start": "node dist-server/server/index.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
