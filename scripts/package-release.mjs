@@ -18,22 +18,31 @@ const START_BAT = `@echo off
 chcp 65001 >nul
 title ChuniPulse - CHUNITHM 推分与谱面分析
 cd /d "%~dp0"
-set AUTO_OPEN=1
+if not defined AUTO_OPEN set "AUTO_OPEN=1"
 
-if exist "%~dp0runtime\\node.exe" (
-  "%~dp0runtime\\node.exe" "%~dp0server.cjs"
-) else (
-  where node >nul 2>nul
-  if errorlevel 1 (
-    echo.
-    echo [提示] 未检测到 Node.js 环境。
-    echo 请先安装 Node.js (https://nodejs.org) 或直接使用「免环境版」压缩包。
-    echo.
-    pause
-    exit /b 1
-  )
-  node "%~dp0server.cjs"
-)
+if exist "%~dp0runtime\\node.exe" goto :run_portable
+where node >nul 2>nul
+if errorlevel 1 goto :no_node
+goto :run_system_node
+
+:run_portable
+"%~dp0runtime\\node.exe" "%~dp0server.cjs"
+goto :done
+
+:run_system_node
+node "%~dp0server.cjs"
+goto :done
+
+:no_node
+echo.
+echo [提示] 未检测到 Node.js 环境。
+echo 请先安装 Node.js（https://nodejs.org）或直接使用「免环境版」压缩包。
+echo.
+pause
+exit /b 1
+
+:done
+echo.
 pause
 `;
 
