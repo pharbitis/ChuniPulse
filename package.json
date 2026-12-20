@@ -1,8 +1,19 @@
 {
-  "name": "chunithm-recommender",
+  "name": "chunipulse",
   "version": "1.0.0",
+  "description": "ChuniPulse — CHUNITHM (中二节奏) rating recommender, error-budget calculator, and personal skill diagnosis web app powered by LXNS, chunirec, and WIKIWIKI.",
+  "license": "MIT",
   "private": true,
   "type": "module",
+  "keywords": [
+    "chunithm",
+    "rhythm-game",
+    "lxns",
+    "chunirec",
+    "rating-calculator",
+    "react",
+    "typescript"
+  ],
   "scripts": {
     "dev": "concurrently -n API,WEB -c cyan,yellow \"tsx watch server/index.ts\" \"vite\"",
     "dev:server": "tsx watch server/index.ts",
